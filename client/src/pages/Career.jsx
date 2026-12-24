@@ -5,8 +5,6 @@ import {
   Clock,
   ChevronDown,
   ChevronUp,
-  Upload,
-  X,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import {
@@ -30,13 +28,15 @@ import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import { useToast } from "@/hooks/use-toast";
 import { Link } from "wouter";
+import { PrivacyNotice } from "@/components/PrivacyNotice";
+import { PageHeader } from "@/components/PageHeader";
+import { CONTACT_EMAIL, openEmail } from "@/lib/submitEnquiry";
 
 
 export default function Career() {
   const [expandedJob, setExpandedJob] = useState(null);
   const [isDialogOpen, setIsDialogOpen] = useState(false);
   const [selectedJob, setSelectedJob] = useState(null);
-  const [resumeFile, setResumeFile] = useState(null);
   const { toast } = useToast();
 
   const [formData, setFormData] = useState({
@@ -173,7 +173,6 @@ export default function Career() {
       linkedIn: "",
       coverLetter: "",
     });
-    setResumeFile(null);
   };
 
   const handleInputChange = (e) => {
@@ -184,47 +183,36 @@ export default function Career() {
     }));
   };
 
-  const handleFileChange = (e) => {
-    const file = e.target.files?.[0];
-    if (file) {
-      if (file.size > 5 * 1024 * 1024) {
-        toast({
-          title: "File too large",
-          description: "Please upload a file smaller than 5MB",
-          variant: "destructive",
-        });
-        return;
-      }
-      setResumeFile(file);
-    }
-  };
-
-  const removeFile = () => {
-    setResumeFile(null);
-  };
-
   const handleSubmit = (e) => {
     e.preventDefault();
 
     if (
       !formData.fullName ||
       !formData.email ||
-      !formData.phone ||
-      !resumeFile
+      !formData.phone
     ) {
       toast({
         title: "Missing Information",
         description:
-          "Please fill in all required fields and upload your resume",
+          "Please fill in all required fields",
         variant: "destructive",
       });
       return;
     }
 
-    // Simulate form submission
+    openEmail({
+      subject: `Job application: ${selectedJob?.title}`,
+      fields: {
+        Name: formData.fullName,
+        Email: formData.email,
+        Phone: formData.phone,
+        LinkedIn: formData.linkedIn,
+        "Cover letter": formData.coverLetter,
+      },
+    });
     toast({
-      title: "Application Submitted Successfully!",
-      description: `Your application for ${selectedJob?.title} has been received. We'll contact you soon.`,
+      title: "Finish in your email app",
+      description: `We opened an email with your details. Attach your resume and press send, or write to ${CONTACT_EMAIL}.`,
     });
 
     closeDialog();
@@ -232,29 +220,23 @@ export default function Career() {
 
   return (
     <div className="bg-[hsl(var(--background))] text-[hsl(var(--foreground))] min-h-screen transition-colors duration-300">
-      {/* Hero Section */}
-      <section className="text-center py-20 px-6">
-        <h1 className="text-4xl md:text-5xl font-extrabold bg-gradient-to-r from-blue-700 to-indigo-500 text-transparent bg-clip-text">
-          Join Our Team
-        </h1>
-        <p className="max-w-3xl mx-auto mt-6 text-[hsl(var(--muted-foreground))] leading-relaxed">
-          Build your career with RedPluto Analytics. We're looking for talented
-          individuals who are passionate about data, technology, and innovation.
-          Join us in transforming businesses through data-driven insights.
-        </p>
-      </section>
+      <PageHeader
+        label="Careers"
+        title="Join Our Team"
+        intro="Build your career with RedPluto Analytics. We're looking for talented individuals who are curious about technology and want to build products, engineer software, and work directly with clients."
+      />
 
       {/* Open Positions Section */}
-      <section className="max-w-6xl mx-auto px-6 py-16">
-        <h2 className="text-3xl font-bold text-[hsl(var(--foreground))] mb-10 text-center">
+      <section className="section max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <h2 className="section-title mb-10 text-center">
           Open Positions
         </h2>
 
-        <div className="space-y-6">
+        <div className="max-w-5xl mx-auto space-y-6">
           {jobs.map((job) => (
             <Card
               key={job.id}
-              className="border border-[hsl(var(--card-border))] hover:shadow-lg transition-shadow"
+              className="surface-static bg-background dark:bg-card hover:border-primary/40 transition-colors"
               data-testid={`card-job-${job.id}`}
             >
               <CardHeader>
@@ -313,7 +295,8 @@ export default function Career() {
 
                 <button
                   onClick={() => toggleJob(job.id)}
-                  className="flex items-center gap-2 text-[hsl(var(--primary))] hover:underline font-medium"
+                  aria-expanded={expandedJob === job.id}
+                  className="flex py-1 items-center gap-2 text-link hover:underline font-medium"
                   data-testid={`button-toggle-${job.id}`}
                 >
                   {expandedJob === job.id ? (
@@ -400,8 +383,9 @@ export default function Career() {
               Apply for {selectedJob?.title}
             </DialogTitle>
             <DialogDescription>
-              Fill out the form below to submit your application. All fields
-              marked with * are required.
+              Fill in your details and we will open an email for you to send.
+              Attach your resume (PDF, DOC, or DOCX) to that email. Fields marked
+              with * are required.
             </DialogDescription>
           </DialogHeader>
 
@@ -461,49 +445,6 @@ export default function Career() {
               </div>
 
               <div className="space-y-2">
-                <Label htmlFor="resume">Resume/CV *</Label>
-                <div className="flex items-center gap-2">
-                  <Input
-                    id="resume"
-                    type="file"
-                    accept=".pdf,.doc,.docx"
-                    onChange={handleFileChange}
-                    className="hidden"
-                    data-testid="input-resume"
-                  />
-                  <Button
-                    type="button"
-                    variant="outline"
-                    onClick={() => document.getElementById("resume")?.click()}
-                    className="w-full"
-                    data-testid="button-upload"
-                  >
-                    <Upload className="w-4 h-4 mr-2" />
-                    {resumeFile ? "Change File" : "Upload Resume"}
-                  </Button>
-                </div>
-                {resumeFile && (
-                  <div className="flex items-center justify-between p-3 bg-[hsl(var(--secondary))] rounded-md">
-                    <span className="text-sm text-[hsl(var(--foreground))] truncate flex-1">
-                      {resumeFile.name}
-                    </span>
-                    <Button
-                      type="button"
-                      variant="ghost"
-                      size="sm"
-                      onClick={removeFile}
-                      data-testid="button-remove-file"
-                    >
-                      <X className="w-4 h-4" />
-                    </Button>
-                  </div>
-                )}
-                <p className="text-xs text-[hsl(var(--muted-foreground))]">
-                  Accepted formats: PDF, DOC, DOCX (Max 5MB)
-                </p>
-              </div>
-
-              <div className="space-y-2">
                 <Label htmlFor="coverLetter">Cover Letter (Optional)</Label>
                 <Textarea
                   id="coverLetter"
@@ -517,6 +458,8 @@ export default function Career() {
               </div>
             </div>
 
+            <PrivacyNotice />
+
             <DialogFooter className="gap-2">
               <Button
                 type="button"
@@ -527,7 +470,7 @@ export default function Career() {
                 Cancel
               </Button>
               <Button type="submit" data-testid="button-submit">
-                Submit Application
+                Continue in Email
               </Button>
             </DialogFooter>
           </form>
@@ -535,12 +478,12 @@ export default function Career() {
       </Dialog>
 
       {/* Why Join Us Section */}
-      <section className="max-w-6xl mx-auto px-6 py-16 text-center">
-        <h2 className="text-3xl font-bold text-[hsl(var(--foreground))] mb-10">
+      <section className="section !pt-0 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+        <h2 className="section-title mb-10">
           Why Join RedPluto Analytics?
         </h2>
 
-        <div className="grid sm:grid-cols-2 md:grid-cols-3 gap-8">
+        <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
           {[
             {
               title: "Innovation First",
@@ -569,13 +512,13 @@ export default function Career() {
           ].map((item, i) => (
             <div
               key={i}
-              className="bg-[hsl(var(--card))] border border-[hsl(var(--card-border))] rounded-xl shadow-md p-8 hover:shadow-lg transition"
+              className="surface-card p-6 text-left"
               data-testid={`card-benefit-${i}`}
             >
               <h3 className="font-semibold text-lg text-[hsl(var(--foreground))] mb-3">
                 {item.title}
               </h3>
-              <p className="text-[hsl(var(--muted-foreground))] text-sm">
+              <p className="text-muted-foreground leading-relaxed">
                 {item.text}
               </p>
             </div>
@@ -584,20 +527,18 @@ export default function Career() {
       </section>
 
       {/* CTA Section */}
-      <section className="max-w-4xl mx-auto px-6 py-16 text-center">
-        <div className="bg-gradient-to-r from-blue-700 to-indigo-500 rounded-xl text-white p-12">
+      <section className="section !pt-0 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+        <div className="brand-panel rounded-2xl shadow-lg px-6 py-14 md:px-16">
           <h3 className="text-3xl font-bold mb-4">
             Don't See the Right Position?
           </h3>
-          <p className="text-lg mb-6 opacity-90">
+          <p className="text-lg mb-8 max-w-2xl mx-auto">
             We're always looking for talented individuals. Send us your resume
             and we'll keep you in mind for future opportunities.
           </p>
           <Link to="/contact">
           <Button
-            variant="secondary"
             size="lg"
-            className="bg-white text-blue-700 hover:bg-gray-100"
             data-testid="button-general-inquiry"
           >
             Send General Inquiry

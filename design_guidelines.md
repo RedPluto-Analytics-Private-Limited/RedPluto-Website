@@ -16,21 +16,21 @@
 
 ## Color Palette
 
-**Light Mode**:
-- Primary: 220 70% 50% (Professional deep blue)
-- Secondary: 220 15% 20% (Charcoal for text/headings)
-- Accent: 280 60% 55% (Purple for CTAs and highlights - subtle, not overwhelming)
-- Background: 0 0% 100% (Pure white)
-- Surface: 220 15% 97% (Light gray for cards)
-- Border: 220 13% 90%
+**Light Mode** (default):
+- Navy: 219 75% 24% (logo navy, headings)
+- Primary: 217 69% 37% (blue, buttons and links)
+- Sky: 194 87% 42% (icons and decoration only, never small text)
+- Red: 356 70% 50% (logo red, small accents only)
+- Background: 0 0% 100% (white)
+- Surface: 210 71% 97% (pale blue bands and footer)
+- Border: 212 40% 89%
 
 **Dark Mode**:
-- Primary: 220 75% 60% (Brighter blue)
-- Secondary: 220 10% 95% (Off-white text)
-- Accent: 280 55% 65% (Lighter purple)
-- Background: 220 15% 8% (Deep navy-black)
-- Surface: 220 12% 12% (Elevated surfaces)
-- Border: 220 10% 18%
+- Primary: 213 85% 68%
+- Sky: 194 75% 58%
+- Background: 219 45% 9% (deep navy)
+- Surface: 218 40% 13%
+- Border: 217 30% 22%
 
 ---
 

@@ -1,65 +1,71 @@
 import { Button } from "@/components/ui/button";
+import { HeroVisual } from "@/components/HeroVisual";
 import { ArrowRight, Sparkles } from "lucide-react";
 import { Link } from "wouter";
 
+const stats = [
+  { value: "50+", label: "Projects Delivered" },
+  { value: "30+", label: "Expert Team" },
+  { value: "15+", label: "Industries Served" },
+  { value: "98%", label: "Client Satisfaction" },
+];
+
 export function Hero() {
   return (
-    <section className="relative min-h-[90vh] flex items-center justify-center overflow-hidden">
-      <div className="absolute inset-0 bg-gradient-to-br from-primary/20 via-accent/10 to-background" />
+    <section className="relative overflow-hidden bg-gradient-to-br from-card via-chart-2/10 to-background">
+      <div className="absolute inset-0 bg-grid-pattern opacity-40 [mask-image:radial-gradient(ellipse_at_top,black,transparent_75%)]" aria-hidden="true" />
 
-      <div className="absolute inset-0 bg-grid-pattern opacity-[0.02]" />
+      <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-14 pb-12 lg:pt-20">
+        <div className="grid lg:grid-cols-2 gap-12 lg:gap-16 items-center">
+          <div className="text-center lg:text-left">
+            <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-background border border-primary/20 shadow-sm mb-6">
+              <Sparkles className="w-4 h-4 shrink-0 text-[hsl(var(--brand-red))]" />
+              <span className="text-sm font-medium text-link">Your Data, Our Expertise</span>
+            </div>
 
-      <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 text-center">
-        <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-primary/10 border border-primary/20 mb-8 hover-elevate">
-          <Sparkles className="w-4 h-4 text-primary" />
-          <span className="text-sm font-medium text-primary">Transforming Data Into Business Intelligence</span>
+            <h1 className="text-gradient text-4xl sm:text-5xl xl:text-6xl font-bold tracking-tight text-balance pb-2 mb-4">
+              Start-to-Outcome as a Service
+            </h1>
+
+            <p className="text-xl font-semibold max-w-xl mx-auto lg:mx-0 mb-4">
+              From Strategy to Outcomes. Technology. Engineering. Execution.
+            </p>
+
+            <p className="text-lg text-muted-foreground max-w-xl mx-auto lg:mx-0 mb-8 leading-relaxed">
+              Bring us the business challenge. We help you define the solution, engineer it, deploy
+              it, and stay until it delivers, with our own products, software teams, embedded
+              engineers, and consultants.
+            </p>
+
+            <div className="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4">
+              <Button asChild size="lg" className="w-full sm:w-auto sm:min-w-[200px]" data-testid="button-hero-contact">
+                <Link href="/contact">
+                  Talk to Our Experts
+                  <ArrowRight />
+                </Link>
+              </Button>
+              <Button asChild size="lg" variant="outline" className="w-full sm:w-auto sm:min-w-[200px] bg-background" data-testid="button-hero-build-team">
+                <Link href="/contact?interest=embedded-engineering">
+                  Build Your Team
+                  <ArrowRight />
+                </Link>
+              </Button>
+            </div>
+          </div>
+
+          <HeroVisual />
         </div>
 
-        <h1 className="text-5xl md:text-6xl lg:text-7xl font-bold tracking-tight mb-6">
-          <span className="bg-gradient-to-r from-foreground via-primary to-accent bg-clip-text text-transparent">
-            Your Data, Our Expertise
-          </span>
-        </h1>
-
-        <p className="text-lg md:text-xl text-muted-foreground max-w-3xl mx-auto mb-8 leading-relaxed">
-          We are not just a company; we are the spark that ignites business transformation. 
-          Centered on innovation, strategy, and tangible results, we offer a distinctive mix of 
-          advanced data analytics, artificial intelligence, business intelligence, and Data Warehousing.
-        </p>
-
-        <p className="text-base md:text-lg text-muted-foreground max-w-2xl mx-auto mb-12">
-          We are your strategic partners in harnessing the full potential of your data.
-        </p>
-
-        <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
-          <Link href="/contact">
-            <Button size="lg" className="gap-2 min-w-[200px]" data-testid="button-get-started">
-              Get Started
-              <ArrowRight className="w-5 h-5" />
-            </Button>
-            </Link>
-          <Link href="/products">
-            <Button size="lg" variant="outline" className="min-w-[200px] backdrop-blur-sm" data-testid="button-learn-more">
-              Learn More
-            </Button>
-            </Link>
-        </div>
-
-        <div className="mt-16 grid grid-cols-2 md:grid-cols-4 gap-8 max-w-4xl mx-auto">
-          {[
-            { value: "50+", label: "Projects Delivered" },
-            { value: "30+", label: "Expert Team" },
-            { value: "15+", label: "Industries Served" },
-            { value: "98%", label: "Client Satisfaction" },
-          ].map((stat, index) => (
-            <div key={index} className="text-center">
-              <div className="text-3xl md:text-4xl font-bold text-primary mb-2" data-testid={`text-stat-${index}`}>
+        <dl className="surface-static mt-14 grid grid-cols-2 md:grid-cols-4 gap-y-6 py-6 md:divide-x divide-border">
+          {stats.map((stat, index) => (
+            <div key={index} className="flex flex-col-reverse text-center px-2">
+              <dt className="text-sm text-muted-foreground">{stat.label}</dt>
+              <dd className="text-3xl md:text-4xl font-bold text-primary mb-1" data-testid={`text-stat-${index}`}>
                 {stat.value}
-              </div>
-              <div className="text-sm text-muted-foreground">{stat.label}</div>
+              </dd>
             </div>
           ))}
-        </div>
+        </dl>
       </div>
     </section>
   );

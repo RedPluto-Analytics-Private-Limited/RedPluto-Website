@@ -1,119 +1,98 @@
 import { Link } from "wouter";
-import { Mail, Phone, MapPin, Linkedin, Twitter, Facebook } from "lucide-react";
-import Logo from "../assets/redPlutoLogo.png"
+import { Mail, Phone, MapPin, Linkedin } from "lucide-react";
+import { products } from "@/lib/products";
+import { coreMessage, verticals } from "@/lib/verticals";
+import { LogoMark } from "@/components/LogoMark";
 
-const footerLinks = {
-  company: [
-    { title: "About Us", href: "/about" },
-    { title: "Our Expertise", href: "/expertise" },
-    { title: "Advisory & Consulting", href: "/advisory" },
-    { title: "Career", href: "/career" },
-  ],
-  services: [
-    { title: "Generative AI and ML", href: "/expertise#ai-ml" },
-    { title: "Web and Mobile Development", href: "/expertise#web-dev-mobile" },
-    { title: "Cloud and DevOps", href: "/expertise#cloud" },
-    { title: "Data Engineering", href: "/expertise#data-engineering" },
-  ],
-  resources: [
-    { title: "Blogs", href: "/blogs" },
-    { title: "Case Studies", href: "/case-studies" },
-    { title: "Whitepapers", href: "/whitepapers" },
-    { title: "Contact", href: "/contact" },
-  ],
-};
+const footerColumns = [
+  {
+    heading: "Products",
+    links: products.map(({ id, name }) => ({ title: name, href: `/products#${id}` })),
+  },
+  {
+    heading: "Services",
+    links: verticals.filter(({ href }) => href !== "/products").map(({ title, href }) => ({ title, href })),
+  },
+  {
+    heading: "Company",
+    links: [
+      { title: "About Us", href: "/about" },
+      { title: "Industries", href: "/industries" },
+      { title: "Career", href: "/career" },
+      { title: "Contact", href: "/contact" },
+    ],
+  },
+];
+
+const linkClass = "text-muted-foreground hover:text-primary transition-colors";
 
 export function Footer() {
   return (
-    <footer className="bg-card border-t border-border">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 mb-12">
-          <div>
+    <footer className="section-tint text-muted-foreground border-t border-border">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-14 pb-8">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-10 mb-12">
+          <div className="sm:col-span-2 lg:col-span-3">
             <div className="flex items-center gap-2 mb-4">
-              <div className="w-8 h-8 bg-gradient-to-br from-primary to-accent rounded-md">
-                <img src={Logo} alt="logo" />
-                </div>
-              <span className="text-xl font-bold">RedPluto Analytics</span>
+              <LogoMark className="w-11 h-11" />
+              <span className="text-xl font-bold text-[hsl(var(--brand-navy))] whitespace-nowrap">RedPluto Analytics</span>
             </div>
-            <p className="text-muted-foreground mb-6 leading-relaxed">
-              Your strategic partners in harnessing the full potential of your data through advanced analytics and AI.
+            <p className="mb-3 font-medium text-[hsl(var(--brand-navy))]">Your Data, Our Expertise</p>
+            <p className="mb-6 leading-relaxed max-w-sm">
+              {coreMessage}
             </p>
-            <div className="flex gap-3">
-              <a href="https://www.linkedin.com/company/redpluto-analytics/" className="w-10 h-10 rounded-full bg-primary/10 flex items-center justify-center hover-elevate active-elevate-2" data-testid="link-linkedin">
-                <Linkedin className="w-5 h-5 text-primary" />
-              </a>
-              {/* <a href="#" className="w-10 h-10 rounded-full bg-primary/10 flex items-center justify-center hover-elevate active-elevate-2" data-testid="link-twitter">
-                <Twitter className="w-5 h-5 text-primary" />
-              </a>
-              <a href="#" className="w-10 h-10 rounded-full bg-primary/10 flex items-center justify-center hover-elevate active-elevate-2" data-testid="link-facebook">
-                <Facebook className="w-5 h-5 text-primary" />
-              </a> */}
+            <a href="https://www.linkedin.com/company/redpluto-analytics/" className="w-11 h-11 rounded-full bg-primary/10 hover:bg-primary/20 transition-colors inline-flex items-center justify-center text-primary" aria-label="RedPluto Analytics on LinkedIn" data-testid="link-linkedin">
+              <Linkedin className="w-5 h-5" />
+            </a>
+          </div>
+
+          {footerColumns.map(({ heading, links }) => (
+            <div key={heading} className="lg:col-span-2">
+              <h3 className="font-semibold text-[hsl(var(--brand-navy))] mb-4">{heading}</h3>
+              <ul className="space-y-1">
+                {links.map((link) => (
+                  <li key={link.href}>
+                    <Link href={link.href} className={`${linkClass} inline-block py-1`} data-testid={`link-footer-${link.title.toLowerCase().replace(/\s+/g, '-')}`}>
+                      {link.title}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
             </div>
-          </div>
+          ))}
 
-          <div>
-            <h3 className="font-semibold text-lg mb-4">Company</h3>
+          <div className="lg:col-span-3">
+            <h3 className="font-semibold text-[hsl(var(--brand-navy))] mb-4">Contact Us</h3>
             <ul className="space-y-3">
-              {footerLinks.company.map((link) => (
-                <li key={link.href}>
-                  <Link href={link.href} className="text-muted-foreground hover:text-foreground transition-colors hover-elevate inline-block px-1 py-0.5" data-testid={`link-footer-${link.title.toLowerCase().replace(/\s+/g, '-')}`}>
-                    {link.title}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </div>
-
-          <div>
-            <h3 className="font-semibold text-lg mb-4">Services</h3>
-            <ul className="space-y-3">
-              {footerLinks.services.map((link) => (
-                <li key={link.href}>
-                  <Link href={link.href} className="text-muted-foreground hover:text-foreground transition-colors hover-elevate inline-block px-1 py-0.5" data-testid={`link-footer-${link.title.toLowerCase().replace(/\s+/g, '-')}`}>
-                    {link.title}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </div>
-
-          <div>
-            <h3 className="font-semibold text-lg mb-4">Contact Us</h3>
-            <ul className="space-y-3">
-              <li className="flex items-start gap-3 text-muted-foreground">
-                <Mail className="w-5 h-5 mt-0.5 text-primary flex-shrink-0" />
-                <a href="mailto:info@redplutoanalytics.com" className="hover:text-foreground transition-colors" data-testid="link-email">
-                  info@redplutoanalytics.com
-                </a>
+              <li className="flex items-start gap-3">
+                <Phone className="w-5 h-5 mt-0.5 flex-shrink-0" />
+                <span>
+                  <a href="tel:+918668654995" className={`${linkClass} block whitespace-nowrap`} data-testid="link-phone">
+                    +91 8668654995
+                  </a>
+                  <a href="tel:+919663229496" className={`${linkClass} block whitespace-nowrap mt-1`} data-testid="link-phone-2">
+                    +91 9663229496
+                  </a>
+                </span>
               </li>
-              <li className="flex items-start gap-3 text-muted-foreground">
-                <Phone className="w-5 h-5 mt-0.5 text-primary flex-shrink-0" />
-                <a href="tel:+1234567890" className="hover:text-foreground transition-colors" data-testid="link-phone">
-                  +91 8668654995 / +91 9663229496
-                </a>
-              </li>
-              <li className="flex items-start gap-3 text-muted-foreground">
-                <MapPin className="w-5 h-5 mt-0.5 text-primary flex-shrink-0" />
+              <li className="flex items-start gap-3">
+                <MapPin className="w-5 h-5 mt-0.5 flex-shrink-0" />
                 <span>Bengaluru | Pune</span>
               </li>
             </ul>
           </div>
         </div>
 
-        <div className="pt-8 border-t border-border">
-          <div className="flex flex-col md:flex-row justify-between items-center gap-4">
-            <p className="text-sm text-muted-foreground">
-              © {new Date().getFullYear()} RedPluto Analytics. All rights reserved.
-            </p>
-            <div className="flex gap-6">
-              <a href="#" className="text-sm text-muted-foreground hover:text-foreground transition-colors" data-testid="link-privacy">
-                Privacy Policy
-              </a>
-              <a href="#" className="text-sm text-muted-foreground hover:text-foreground transition-colors" data-testid="link-terms">
-                Terms of Service
-              </a>
-            </div>
+        <div className="pt-6 border-t border-border flex flex-col sm:flex-row items-center justify-between gap-4 text-sm">
+          <div className="flex flex-col sm:flex-row items-center gap-x-6 gap-y-2">
+            <p>© {new Date().getFullYear()} RedPluto Analytics. All rights reserved.</p>
+            <Link href="/privacy-policy" className={`${linkClass} py-1`} data-testid="link-footer-privacy-policy">
+              Privacy Policy
+            </Link>
           </div>
+          <a href="mailto:info@redplutoanalytics.com" className={`${linkClass} inline-flex items-center gap-2 py-1`} data-testid="link-email">
+            <Mail className="w-4 h-4" />
+            info@redplutoanalytics.com
+          </a>
         </div>
       </div>
     </footer>

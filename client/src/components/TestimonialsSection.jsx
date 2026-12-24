@@ -1,3 +1,4 @@
+import { SectionHeading } from "@/components/SectionHeading";
 import { useState } from "react";
 import { TestimonialCard } from "./TestimonialCard";
 import { Button } from "@/components/ui/button";
@@ -36,19 +37,16 @@ export function TestimonialsSection() {
   };
 
   return (
-    <section className="py-24">
+    <section className="section">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="text-center mb-16">
-          <h2 className="text-4xl md:text-5xl font-bold mb-4" data-testid="text-testimonials-title">
-            Client Testimonials
-          </h2>
-          <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
-            Hear what our clients say about their experience with RedPluto Analytics
-          </p>
-        </div>
+        <SectionHeading
+          title="Client Testimonials"
+          intro="Hear what our clients say about their experience with RedPluto Analytics"
+          testId="text-testimonials-title"
+        />
 
         <div className="relative">
-          <div className="hidden md:grid md:grid-cols-3 gap-8">
+          <div className="hidden md:grid md:grid-cols-3 gap-6">
             {testimonials.map((testimonial, index) => (
               <TestimonialCard key={index} {...testimonial} />
             ))}
@@ -62,6 +60,7 @@ export function TestimonialsSection() {
                 variant="outline"
                 size="icon"
                 onClick={prev}
+                aria-label="Previous testimonial"
                 data-testid="button-testimonial-prev"
               >
                 <ChevronLeft className="w-5 h-5" />
@@ -71,8 +70,10 @@ export function TestimonialsSection() {
                 {testimonials.map((_, index) => (
                   <button
                     key={index}
-                    className={`w-2 h-2 rounded-full transition-all ${
-                      index === currentIndex ? 'bg-primary w-8' : 'bg-border'
+                    aria-label={`Show testimonial ${index + 1}`}
+                    aria-current={index === currentIndex}
+                    className={`h-6 bg-clip-content py-2 rounded-full transition-all ${
+                      index === currentIndex ? 'bg-primary w-8' : 'bg-input w-6'
                     }`}
                     onClick={() => setCurrentIndex(index)}
                     data-testid={`button-testimonial-dot-${index}`}
@@ -84,6 +85,7 @@ export function TestimonialsSection() {
                 variant="outline"
                 size="icon"
                 onClick={next}
+                aria-label="Next testimonial"
                 data-testid="button-testimonial-next"
               >
                 <ChevronRight className="w-5 h-5" />

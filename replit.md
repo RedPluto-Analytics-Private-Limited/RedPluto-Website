@@ -2,7 +2,7 @@
 
 ## Overview
 
-Red Pluto Analytics is a B2B data analytics and AI consultancy **static website** designed to showcase the company's expertise in data analytics and business intelligence through a professional, enterprise-grade web presence. The application uses a hybrid design approach inspired by Stripe, Linear, and Vercel to project technical sophistication while maintaining enterprise credibility.
+Red Pluto Analytics is an end-to-end technology partner ("Start-to-Outcome as a Service"). This **static website** presents its four verticals: Product Innovation, Digital Engineering, Embedded Engineering & Talent, and Technology Advisory. The application uses a hybrid design approach inspired by Stripe, Linear, and Vercel to project technical sophistication while maintaining enterprise credibility.
 
 **Note:** This is a frontend-only static site with no backend server or database.
 
@@ -33,7 +33,7 @@ Preferred communication style: Simple, everyday language.
 
 **Styling Approach:**
 - Custom CSS variables for theme consistency (light/dark mode support)
-- Professional color palette: deep blue primary (220 70% 50%), charcoal secondary, purple accents
+- Professional color palette: logo navy headings, blue primary (217 69% 37%), sky-blue highlights, small red accents
 - Typography: Inter font family for clarity
 - Responsive design with mobile-first breakpoints
 
@@ -41,11 +41,23 @@ Preferred communication style: Simple, everyday language.
 
 - **Home** (`/`) - Hero section with company overview and statistics
 - **About Us** (`/about`) - Company information and team
-- **Advisory & Consulting** (`/Advisory_Consulting`) - Consulting services offered
-- **Our Expertise** (`/Our_Expertise`) - Areas of expertise
-- **Products** (`/products`) - CallPluto AI and UnifyDataHub product showcase
+- **Technology Advisory** (`/advisory`) - AI, Agentic AI, ERP, cloud, data, and technology consulting
+- **Digital Engineering** (`/expertise`) - Custom software, Agentic AI, ERP, automation, and data engineering
+- **Embedded Engineering & Talent** (`/staffing`) - FDE, staff augmentation, engagement models, and skills
+- **Industries** (`/industries`) - Industries and use cases
+- **Products** (`/products`) - CallPluto AI, DocsNX, ExpoNX, and UdyamNX product showcase
 - **Career** (`/career`) - Job opportunities
 - **Contact Us** (`/contact`) - Contact form and information
+
+### Shared Content
+
+- `client/src/lib/verticals.js` - Verticals, engineering services, advisory services, and contact form topics
+- `client/src/lib/products.js` - Product content and website links
+
+### Enquiry Forms
+
+- The contact form sends to Web3Forms when `VITE_WEB3FORMS_KEY` is set at build time. Without it, the form opens a pre-filled email.
+- The career form always opens a pre-filled email, and the applicant attaches the resume there.
 
 ### External Dependencies
 

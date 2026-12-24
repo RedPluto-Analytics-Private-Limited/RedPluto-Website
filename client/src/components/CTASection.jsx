@@ -1,34 +1,30 @@
 import { Button } from "@/components/ui/button";
-import { ArrowRight, Mail } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import { Link } from "wouter";
 
-export function CTASection() {
+export function CTASection({
+  title = "Let's Turn Your Ideas Into Outcomes.",
+  flush = false, // drop the top padding when the section above has the same background
+  interest,
+  cta = "Talk to Our Experts",
+  text = "Tell us about the product, project, or team you have in mind. We will help you work out the next step.",
+}) {
   return (
-    <section className="py-24 bg-gradient-to-br from-primary/10 via-accent/5 to-background">
+    <section className={`section ${flush ? "!pt-0" : ""}`}>
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="text-center">
-          <h2 className="text-4xl md:text-5xl font-bold mb-6" data-testid="text-cta-title">
-            Reach out to our Team today for Data Analytics Consultation and Solutions!
+        <div className="brand-panel rounded-2xl px-6 py-14 md:px-16 text-center shadow-lg">
+          <h2 className="max-w-3xl mx-auto text-3xl md:text-4xl font-bold tracking-tight text-balance mb-4" data-testid="text-cta-title">
+            {title}
           </h2>
-          <p className="text-lg text-muted-foreground max-w-2xl mx-auto mb-8">
-            Transform your business with data-driven insights. Let's discuss how we can help you achieve your goals.
+          <p className="text-lg max-w-2xl mx-auto mb-8 text-pretty">
+            {text}
           </p>
-          <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
-            <Link href="/contact">
-              <Button
-                size="lg"
-                className="gap-2 min-w-[200px]"
-                data-testid="button-cta-contact"
-              >
-                Contact Us
-                <ArrowRight className="w-5 h-5" />
-              </Button>
+          <Button asChild size="lg" className="min-w-[200px]" data-testid="button-cta-contact">
+            <Link href={interest ? `/contact?interest=${interest}` : "/contact"}>
+              {cta}
+              <ArrowRight />
             </Link>
-            {/* <Button size="lg" variant="outline" className="gap-2 min-w-[200px]" data-testid="button-cta-schedule">
-              <Mail className="w-5 h-5" />
-              Schedule a Call
-            </Button> */}
-          </div>
+          </Button>
         </div>
       </div>
     </section>

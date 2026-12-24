@@ -1,90 +1,102 @@
-import React from "react";
+import { Link } from "wouter";
+import { ArrowRight, FileSpreadsheet, GitBranch, Scale, TrendingUp } from "lucide-react";
+import { Button } from "@/components/ui/button";
+import { PageHeader } from "@/components/PageHeader";
+import { SectionHeading } from "@/components/SectionHeading";
+import { ExpertiseCard } from "@/components/ExpertiseCard";
+import { CTASection } from "@/components/CTASection";
+import { advisoryServices } from "@/lib/verticals";
+import GenAi from "../assets/genai.svg";
 import Advocacy from "../assets/Advocacy.svg";
 import Business from "../assets/Business_Intelligence.svg";
-import ModernData from "../assets/Data_Architecture.svg";
-import Cloud_Analytics from "../assets/Cloud_Analytics.svg"
+
+const featuredImages = [GenAi, Advocacy, Business];
+const featured = advisoryServices.slice(0, featuredImages.length);
+const services = advisoryServices.slice(featuredImages.length);
+
+const specialist = [
+  {
+    icon: TrendingUp,
+    title: "Business Intelligence & Predictive Modeling",
+    description: "Identify what drives performance, forecast sales and revenue, and bring the results into planning through clear dashboards.",
+  },
+  {
+    icon: FileSpreadsheet,
+    title: "Report Automation & Data Processing",
+    description: "Bring data from several sources together and replace manual reports with ones that arrive on time and reconcile.",
+  },
+  {
+    icon: Scale,
+    title: "Vendor, Platform, People & Tools",
+    description: "Compare vendors and platforms, including open technologies, and plan the skills your team needs to run them.",
+  },
+  {
+    icon: GitBranch,
+    title: "DevOps & Data Maturity Roadmap",
+    description: "Assess how you build, release, and manage data today, then set out the next practical improvements.",
+  },
+];
 
 export default function Advisory_Consulting() {
   return (
     <div>
-      <section className="text-center pt-20 pb-8 px-6">
-        <h1 className="text-4xl md:text-3xl font-extrabold bg-gradient-to-r from-blue-700 to-indigo-500 text-transparent bg-clip-text bg-[length:200%_100%] animate-gradient-move">
-          Strategic IT Advisory and Data Analytics Consulting Solutions
-        </h1>
-      </section>
+      <PageHeader
+        label="Technology Advisory"
+        title="Technology Decisions You Can Act On"
+        intro="We help you select the right technology, optimize operations, modernize systems, and turn strategy into a roadmap that can be delivered."
+      >
+        <Button asChild size="lg">
+          <Link href="/contact?interest=technology-advisory">Talk to Our Experts</Link>
+        </Button>
+      </PageHeader>
 
-      <section className="max-w-6xl mx-auto px-6 py-16 text-center">
-        {/* <h2 className="text-3xl font-bold text-[hsl(var(--foreground))] mb-10">
-          Our Core Values
-        </h2> */}
-
-        <div className="grid sm:grid-cols-2 md:grid-cols-3 gap-8">
-          {[
-            {
-              img: Business,
-              title: "Business Intelligence and Predictive Modeling",
-              text: "Predict revenue models using advanced business intelligence tools, statistical techniques, and machine learning algorithms to uncover key performance drivers and future growth opportunities. Utilize data visualization platforms, dashboards, and trend analysis to translate complex data into actionable business insights. Develop forecasting models to estimate sales performance, optimize pricing strategies, and identify potential risks. Integrate predictive analytics into strategic planning processes to support evidence-based decision-making and improve operational efficiency.",
-            },
-            {
-              img: Advocacy,
-              title: "Advocacy on Vendor, Platform, People and Tools",
-              text: "Enable companies to reshape their Data Platform through unique platform services, skilled people, and modern tools. Advocate for adopting innovative vendor solutions and open technologies that enhance scalability, interoperability, and data governance. Promote a culture of data-driven decision-making by empowering teams with the right skills, frameworks, and automation practices.",
-            },
-            {
-              img: ModernData,
-              title: "Modern Data Architecture and Data Strategy",
-              text: `Empower businesses to achieve operational excellence and product leadership through innovative, agile, and tailored data architecture. Leverage cloud-native, scalable, and secure data platforms to enable seamless data integration, governance, and accessibility across the enterprise. Transform raw data into actionable insights using advanced analytics, AI, and machine learning, driving smarter, faster, and more informed decision-making. Foster a data-driven culture that aligns technology with business goals, ensuring agility, transparency, and measurable outcomes.`,
-            },
-            {
-              img: ModernData,
-              title: "Report Automation and Data Processing Strategy",
-              text: `Our consulting service streamlines complex data processing workflows and automates report generation to enhance efficiency, accuracy, and speed in data-driven decision-making. By leveraging advanced data integration, transformation, and visualization tools, we enable organizations to consolidate information from multiple sources into unified, actionable insights.
-              We design tailored automation frameworks that minimize manual intervention, reduce reporting errors, and ensure real-time data availability. Our solutions incorporate best practices in data governance, quality assurance, and analytics to support strategic planning and operational excellence.`,
-            },
-            {
-              img: Cloud_Analytics,
-              title: "Cloud Analytics and Migration Strategy",
-              text: `Facilitate the acceleration of cloud migration strategies through in-depth impact analysis leveraging enterprise data, assessing business needs, and identifying opportunities to maximize ROI.
-Enable data-driven decision-making by evaluating existing infrastructure, workloads, and application dependencies to determine optimal migration pathways.
-Design scalable cloud architectures that align with organizational goals while ensuring cost efficiency, security, and compliance.
-Leverage advanced analytics to forecast migration outcomes, mitigate risks, and enhance operational performance post-migration.`,
-            },
-            {
-              img: ModernData,
-              title: "Enterprise DevOps and Data Maturity Roadmap",
-              text: `Promote collaboration by breaking organizational silos, enhancing data quality, and accelerating application development and delivery to gain a competitive advantage.
-Foster a culture of continuous integration, continuous delivery (CI/CD), and automation to streamline operations and reduce time-to-market.
-Leverage advanced analytics and data governance frameworks to ensure trusted, actionable insights across the enterprise.
-Enable cross-functional teams to adopt agile practices that drive innovation, transparency, and accountability.
-Integrate modern cloud-native technologies and scalable infrastructure to support evolving business demands.`,
-            },
-          ].map((item, i) => (
-            <div
-              key={i}
-              className="bg-[hsl(var(--card))] border border-[hsl(var(--card-border))] rounded-xl shadow-md hover:shadow-lg hover:scale-[1.03] transition"
-            >
-              <div className="flex justify-center mb-4">
-                <img
-                  src={item.img}
-                  alt={item.title}
-                  className="w-full h-full rounded-md object-cover"
-                />
+      <section className="section max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <SectionHeading title="AI, Agentic AI & ERP Consulting" intro="Clear direction on the decisions that are hardest to reverse" />
+        <div className="grid md:grid-cols-3 gap-6">
+          {featured.map(({ title, description }, i) => (
+            <div key={title} className="surface-card overflow-hidden">
+              <div className="flex justify-center bg-primary/5 p-4">
+                <img src={featuredImages[i]} alt="" loading="lazy" className="h-48 w-full object-contain" />
               </div>
-              <div className="p-8">
-                <h3 className="font-semibold text-lg text-[hsl(var(--foreground))]">
-                {item.title}
-              </h3>
-              <p className="mt-2 text-[hsl(var(--muted-foreground))] text-sm text-justify">
-                {item.text}
-              </p>
+              <div className="p-6">
+                <h3 className="font-semibold text-xl">{title}</h3>
+                <p className="mt-3 text-muted-foreground leading-relaxed">{description}</p>
               </div>
-              
             </div>
           ))}
         </div>
       </section>
+
+      <section className="section section-tint">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <SectionHeading title="Strategy, Architecture & Operations" intro="Advice that covers the technology and the way your business runs on it" />
+          <div className="flex flex-wrap justify-center gap-6">
+            {services.map((item) => (
+              <div key={item.title} className="w-full md:w-[calc(50%-0.75rem)] lg:w-[calc(33.333%-1rem)] grid">
+                <ExpertiseCard {...item} />
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="section max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <SectionHeading title="Data & Platform Specialties" intro="Focused engagements that draw on our data background" />
+        <div className="grid sm:grid-cols-2 xl:grid-cols-4 gap-6">
+          {specialist.map((item) => (
+            <ExpertiseCard key={item.title} {...item} />
+          ))}
+        </div>
+        <p className="mt-10 text-center text-muted-foreground">
+          Want engineers who can also build it?{" "}
+          <Link href="/staffing#fde" className="inline-flex items-center gap-1 font-medium text-link hover:underline">
+            See Forward Deployed Engineering
+            <ArrowRight className="w-4 h-4" />
+          </Link>
+        </p>
+      </section>
+
+      <CTASection flush interest="technology-advisory" />
     </div>
   );
 }
-
-//export default Advisory_Consulting

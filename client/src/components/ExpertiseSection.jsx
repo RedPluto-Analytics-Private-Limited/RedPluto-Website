@@ -1,79 +1,40 @@
+import { SectionHeading } from "@/components/SectionHeading";
 import { ExpertiseCard } from "./ExpertiseCard";
-import { 
-  Brain, 
-  BarChart3, 
-  Cloud, 
-  Database, 
-  PieChart, 
-  ShieldCheck, 
-  GitBranch, 
-  Building2, 
-  Smartphone 
-} from "lucide-react";
+import { Button } from "@/components/ui/button";
+import { ArrowRight, Bot } from "lucide-react";
+import { Link } from "wouter";
+import { engineeringServices } from "@/lib/verticals";
 
-const expertiseItems = [
-  {
-    icon: Brain,
-    title: "Generative AI and ML",
-    description: "Revolutionizing industries with optimization and automation using AI and ML.",
-  },
-  {
-    icon: BarChart3,
-    title: "Data Analytics",
-    description: "Extract valuable insights from your data using advanced analytics techniques and tools.",
-  },
-  {
-    icon: Cloud,
-    title: "Cloud Transformation",
-    description: "Modernize your infrastructure and migrate to the cloud for enhanced scalability, flexibility, and cost-efficiency.",
-  },
-  {
-    icon: Database,
-    title: "Data Engineering",
-    description: "Optimize your data pipelines, enable efficient data storage, processing, and retrieval with end-to-end data engineering solutions.",
-  },
-  {
-    icon: PieChart,
-    title: "Data Visualization",
-    description: "Transform complex data into visual representations that are easy to understand and interpret.",
-  },
-  {
-    icon: ShieldCheck,
-    title: "Data Governance",
-    description: "Ensure the privacy, security, and compliance of your data assets with our comprehensive data governance framework.",
-  },
-  {
-    icon: GitBranch,
-    title: "ETL and Data Warehousing",
-    description: "Specializing in comprehensive end-to-end ETL and Data Warehousing development.",
-  },
-  {
-    icon: Building2,
-    title: "ERP Application",
-    description: "Custom-built ERP solutions to streamline processes, enable efficient resource management, and drive data-driven decision-making.",
-  },
-  {
-    icon: Smartphone,
-    title: "Web and Mobile Development",
-    description: "Develop cost-effective Mobile app on IOS and Android, and cost-effective websites.",
-  },
-];
+const [agentic, ...services] = engineeringServices;
 
 export function ExpertiseSection() {
   return (
-    <section className="py-24 bg-card/30">
+    <section className="section">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="text-center mb-16">
-          <h2 className="text-4xl md:text-5xl font-bold mb-4" data-testid="text-expertise-title">
-            Our Expertise
-          </h2>
-          <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
-            Comprehensive solutions to transform your data into actionable insights
-          </p>
-        </div>
+        <SectionHeading
+          title="Digital Engineering"
+          intro="Custom software, from the first requirement to long-term maintenance"
+          testId="text-expertise-title"
+        />
         
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-          {expertiseItems.map((item, index) => (
+        <div className="surface-static border-primary/40 p-6 md:p-8 mb-6 flex flex-col md:flex-row md:items-center gap-6">
+          <div className="w-16 h-16 shrink-0 rounded-2xl brand-panel flex items-center justify-center">
+            <Bot className="w-8 h-8" />
+          </div>
+          <div className="flex-1">
+            <h3 className="text-2xl font-bold mb-2">{agentic.title}</h3>
+            <p className="text-muted-foreground leading-relaxed max-w-3xl">{agentic.description}</p>
+          </div>
+          <Button asChild size="lg" className="self-start md:self-center">
+            <Link href={agentic.href}>
+              Explore Agentic AI
+              <ArrowRight />
+            </Link>
+          </Button>
+        </div>
+
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          {services.map((item, index) => (
             <ExpertiseCard key={index} {...item} />
           ))}
         </div>
