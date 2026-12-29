@@ -1,4 +1,6 @@
 import { Compass, PackageCheck, Rocket, UserPlus } from "lucide-react";
+import { IconHeading } from "@/components/IconHeading";
+import { ScrollReveal } from "@/components/ScrollReveal";
 import { SectionHeading } from "@/components/SectionHeading";
 
 const models = [
@@ -33,21 +35,18 @@ export function EngagementModels({ tint = false }) {
     <section id="engagement-models" className={`section scroll-mt-16 ${tint ? "section-tint" : ""}`}>
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <SectionHeading title="Engagement Models" intro="Start with the model that fits today, and change it as your needs change" />
-        <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-6">
-          {models.map(({ icon: Icon, title, text, fit }) => (
-            <div key={title} className="surface-card p-6 flex flex-col">
-              <div className="icon-tile mb-5">
-                <Icon className="w-6 h-6" />
-              </div>
-              <h3 className="text-xl font-semibold mb-2">{title}</h3>
-              <p className="text-muted-foreground leading-relaxed mb-5">{text}</p>
-              <p className="mt-auto pt-4 border-t border-border text-sm">
-                <span className="block font-semibold text-link">Best when</span>
+        <ScrollReveal stagger className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-6">
+          {models.map(({ icon, title, text, fit }) => (
+            <div key={title} className="surface-card p-5 flex flex-col">
+              <IconHeading icon={icon} title={title} />
+              <p className="text-muted-foreground leading-relaxed mb-4">{text}</p>
+              <p className="mt-auto pt-3 border-t border-border text-sm">
+                <span className="block font-semibold text-link">Best When</span>
                 {fit}
               </p>
             </div>
           ))}
-        </div>
+        </ScrollReveal>
       </div>
     </section>
   );

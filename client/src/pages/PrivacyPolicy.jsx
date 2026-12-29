@@ -29,9 +29,9 @@ export default function PrivacyPolicy() {
   return (
     <div>
       <PageHeader label="Legal" title="Privacy Policy" intro={`Last Updated: ${lastUpdated}`} />
-      <div className="section max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 lg:grid lg:grid-cols-[17rem_minmax(0,1fr)] lg:gap-16">
+      <div className="section max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 lg:grid lg:grid-cols-[17rem_minmax(0,1fr)] lg:gap-12">
         <nav aria-label="Privacy Policy sections" className="hidden lg:block sticky top-24 self-start max-h-[calc(100vh-7rem)] overflow-y-auto">
-          <p className="mb-3 px-3 font-semibold">On this page</p>
+          <p className="mb-3 px-3 font-semibold">On This Page</p>
           <ol className="border-l border-border text-sm">
             {sections.map(({ id, number, title }) => (
               <li key={id}>
@@ -42,7 +42,7 @@ export default function PrivacyPolicy() {
             ))}
           </ol>
         </nav>
-        <article className="max-w-3xl space-y-12" data-testid="privacy-policy-content">
+        <article className="max-w-3xl space-y-8" data-testid="privacy-policy-content">
           <div className="space-y-4"><Blocks blocks={intro} /></div>
           {sections.map(({ id, number, title, blocks }) => (
             <section key={id} id={id} className="scroll-mt-24 space-y-4">

@@ -1,10 +1,10 @@
-# Red Pluto Analytics - Modern Design Guidelines
+# RedPluto Analytics - Modern Design Guidelines
 
 ## Design Approach: Reference-Based (Enterprise Tech Hybrid)
 
 **Primary References**: Stripe (professional clarity) + Linear (modern sophistication) + Vercel (technical elegance)
 
-**Justification**: As a B2B data analytics and AI consultancy, Red Pluto needs to project technical expertise and trustworthiness while appearing modern and innovative. The hybrid approach combines Stripe's authoritative professionalism with Linear's refined aesthetic and Vercel's technical confidence.
+**Justification**: As a B2B data analytics and AI consultancy, RedPluto needs to project technical expertise and trustworthiness while appearing modern and innovative. The hybrid approach combines Stripe's authoritative professionalism with Linear's refined aesthetic and Vercel's technical confidence.
 
 **Core Principles**:
 - Data-forward: Let insights and expertise shine through clean, spacious design
@@ -52,9 +52,10 @@
 ## Layout System
 
 **Spacing Primitives**: Tailwind units 4, 8, 12, 16, 20, 24, 32
-- Consistent section padding: py-16 md:py-24 lg:py-32
-- Card padding: p-8 md:p-12
-- Element gaps: gap-4, gap-8, gap-12
+- Section padding: `.section` class (py-10 lg:py-14)
+- Section heading to content: mb-8
+- Card padding: p-5
+- Element gaps: gap-4, gap-6, gap-8
 - Container: max-w-7xl mx-auto px-4 md:px-8
 
 **Grid System**:
@@ -116,12 +117,21 @@
 
 ## Animations
 
-**Minimal, Purposeful Only**:
-- Scroll-triggered fade-in for sections (opacity + slight Y translate)
-- Card hover effects: subtle lift (translateY(-4px)) + shadow increase
-- Button interactions: scale on active, smooth color transitions
-- NO complex animations, particles, or distracting movements
-- Page transitions: simple fade
+**Purposeful motion on every page**, built with CSS and `ScrollReveal`:
+- Sections fade and rise once on scroll; `stagger` brings grid cards in one after another
+- Pages fade in on navigation; page headers enter line by line
+- Statistics count up when first visible
+- Cards lift on hover, their icon tile fills, arrows move, and product images zoom slightly
+- Slow light drift behind the hero and page headers
+- Animate only transform, opacity, and clip-path, and always respect `prefers-reduced-motion`
+- NO particles, parallax, or motion that delays reading
+
+---
+
+## Letter Casing
+
+- **Title Case**: headings, buttons, links, navigation, badges, form labels, dropdown options, and short card labels. Keep a, and, for, in, of, or, the, and to in lowercase unless first.
+- **Sentence case**: intros, descriptions, and full-sentence bullets.
 
 ---
 

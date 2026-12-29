@@ -1,8 +1,8 @@
-# Red Pluto Analytics
+# RedPluto Analytics
 
 ## Overview
 
-Red Pluto Analytics is an end-to-end technology partner ("Start-to-Outcome as a Service"). This **static website** presents its four verticals: Product Innovation, Digital Engineering, Embedded Engineering & Talent, and Technology Advisory. The application uses a hybrid design approach inspired by Stripe, Linear, and Vercel to project technical sophistication while maintaining enterprise credibility.
+RedPluto Analytics is an end-to-end technology partner ("Start-to-Outcome as a Service"). This **static website** presents its four verticals: Product Innovation, Digital Engineering, Embedded Engineering & Talent, and Technology Advisory. The application uses a hybrid design approach inspired by Stripe, Linear, and Vercel to project technical sophistication while maintaining enterprise credibility.
 
 **Note:** This is a frontend-only static site with no backend server or database.
 
@@ -45,7 +45,8 @@ Preferred communication style: Simple, everyday language.
 - **Digital Engineering** (`/expertise`) - Custom software, Agentic AI, ERP, automation, and data engineering
 - **Embedded Engineering & Talent** (`/staffing`) - FDE, staff augmentation, engagement models, and skills
 - **Industries** (`/industries`) - Industries and use cases
-- **Products** (`/products`) - CallPluto AI, DocsNX, ExpoNX, and UdyamNX product showcase
+- **Products** (`/products`) - Overview of CPluto AI, UdyamNX, DocsNX, and ExpoNX
+- **Product pages** (`/products/<id>`) - One page per product. Old `/products#<id>` links redirect here
 - **Career** (`/career`) - Job opportunities
 - **Contact Us** (`/contact`) - Contact form and information
 
@@ -56,7 +57,7 @@ Preferred communication style: Simple, everyday language.
 
 ### Enquiry Forms
 
-- The contact form sends to Web3Forms when `VITE_WEB3FORMS_KEY` is set at build time. Without it, the form opens a pre-filled email.
+- The contact form and the team request form (`/staffing#team-request`) send to Web3Forms when `VITE_WEB3FORMS_KEY` is set at build time. Without it, they open a pre-filled email.
 - The career form always opens a pre-filled email, and the applicant attaches the resume there.
 
 ### External Dependencies

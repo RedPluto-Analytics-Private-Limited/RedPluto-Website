@@ -16,11 +16,11 @@ export default function Industries() {
           <Link href="/contact">Talk to Our Experts</Link>
         </Button>
       </PageHeader>
-      <h2 className="sr-only">Industries we support</h2>
+      <h2 className="sr-only">Industries We Support</h2>
       <IndustriesSection heading={false} tint={false} />
       <CTASection
         flush
-        title="Working in a different industry?"
+        title="Working in a Different Industry?"
         text="Tell us the problem you want to solve. We will tell you plainly whether we are the right fit."
       />
     </div>

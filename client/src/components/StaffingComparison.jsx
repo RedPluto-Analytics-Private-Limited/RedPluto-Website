@@ -1,9 +1,10 @@
 import { Check, Minus } from "lucide-react";
+import { ScrollReveal } from "@/components/ScrollReveal";
 
 const columns = [
   {
-    title: "Traditional staffing",
-    subtitle: "Fills a skill gap",
+    title: "Traditional Staffing",
+    subtitle: "Fills a Skill Gap",
     icon: Minus,
     points: [
       "Provides people who match a skill list",
@@ -14,7 +15,7 @@ const columns = [
   },
   {
     title: "Forward Deployed Engineering",
-    subtitle: "Drives an outcome",
+    subtitle: "Drives an Outcome",
     icon: Check,
     highlight: true,
     points: [
@@ -28,14 +29,14 @@ const columns = [
 
 export function StaffingComparison() {
   return (
-    <div className="grid sm:grid-cols-2 gap-4 text-left">
+    <ScrollReveal stagger className="grid sm:grid-cols-2 gap-4 text-left">
       {columns.map(({ title, subtitle, icon: Icon, highlight, points }) => (
         <div
           key={title}
-          className={`surface-static p-6 text-foreground ${highlight ? "border-2 !border-chart-2 shadow-xl" : ""}`}
+          className={`surface-static p-5 text-foreground ${highlight ? "border-2 !border-chart-2 shadow-xl" : ""}`}
         >
           <h3 className="font-semibold text-lg">{title}</h3>
-          <p className="text-sm text-muted-foreground mb-5">{subtitle}</p>
+          <p className="text-sm text-muted-foreground mb-4">{subtitle}</p>
           <ul className="space-y-3">
             {points.map((point) => (
               <li key={point} className="flex items-start gap-3 text-sm leading-relaxed">
@@ -46,6 +47,6 @@ export function StaffingComparison() {
           </ul>
         </div>
       ))}
-    </div>
+    </ScrollReveal>
   );
 }

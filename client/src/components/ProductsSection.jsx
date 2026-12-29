@@ -1,4 +1,5 @@
 import { ProductCard } from "@/components/ProductCard";
+import { ScrollReveal } from "@/components/ScrollReveal";
 import { SectionHeading } from "@/components/SectionHeading";
 import { products } from "@/lib/products";
 
@@ -11,11 +12,11 @@ export function ProductsSection() {
           intro="Four products we designed, built, and support ourselves"
           testId="text-products-section-title"
         />
-        <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-6">
+        <ScrollReveal stagger className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-6">
           {products.map((product) => (
-            <ProductCard key={product.id} product={product} compact />
+            <ProductCard key={product.id} product={product} />
           ))}
-        </div>
+        </ScrollReveal>
       </div>
     </section>
   );

@@ -1,111 +1,55 @@
-import { useEffect, useState } from 'react';
+import { useEffect } from 'react';
 import { useSearch } from 'wouter';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Textarea } from '@/components/ui/textarea';
 import { Card } from '@/components/ui/card';
 import { PrivacyNotice } from '@/components/PrivacyNotice';
-import { useToast } from '@/hooks/use-toast';
-import { CONTACT_EMAIL, submitEnquiry } from '@/lib/submitEnquiry';
+import { useEnquiryForm } from '@/hooks/useEnquiryForm';
+import { getProduct } from '@/lib/products';
 import { interests } from '@/lib/verticals';
 import { Mail, User, MessageSquare, Building2, ListChecks } from 'lucide-react';
 
 const emptyForm = { name: '', email: '', company: '', interest: '', message: '' };
 
-export function ContactForm() {
-  const { toast } = useToast();
-  const [formData, setFormData] = useState(emptyForm);
-  const [isSubmitting, setIsSubmitting] = useState(false);
+const toEnquiry = ({ name, email, company, interest, message }) => {
+  const topic = interests.find(({ value }) => value === interest)?.label;
+  return {
+    subject: `Website enquiry: ${topic ?? 'General'}`,
+    fields: { name, email, company, interest: topic ?? '', message },
+  };
+};
 
+export function ContactForm() {
   const search = useSearch();
+  const { formData, setFormData, handleChange, handleSubmit, isSubmitting } = useEnquiryForm({
+    emptyForm,
+    required: ['name', 'email', 'message'],
+    toEnquiry,
+  });
 
   // Preselect the topic from links such as /contact?interest=fde
   useEffect(() => {
-    const value = new URLSearchParams(search).get('interest');
-    if (interests.some((option) => option.value === value)) {
-      setFormData((current) => ({ ...current, interest: value }));
+    const requested = new URLSearchParams(search).get('interest');
+    const interest = getProduct(requested)?.id ?? requested;
+    if (interests.some(({ value }) => value === interest)) {
+      setFormData((current) => ({ ...current, interest }));
     }
-  }, [search]);
-
-  const handleChange = (e) => {
-    setFormData({
-      ...formData,
-      [e.target.name]: e.target.value
-    });
-  };
-
-  const handleSubmit = async (e) => {
-    e.preventDefault();
-    
-    if (!formData.name || !formData.email || !formData.message) {
-      toast({
-        title: 'Missing Information',
-        description: 'Please fill in all required fields.',
-        variant: 'destructive'
-      });
-      return;
-    }
-
-    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-    if (!emailRegex.test(formData.email)) {
-      toast({
-        title: 'Invalid Email',
-        description: 'Please enter a valid email address.',
-        variant: 'destructive'
-      });
-      return;
-    }
-
-    setIsSubmitting(true);
-
-    const topic = interests.find(({ value }) => value === formData.interest)?.label;
-    try {
-      const result = await submitEnquiry({
-        subject: `Website enquiry: ${topic ?? 'General'}`,
-        fields: {
-          name: formData.name,
-          email: formData.email,
-          company: formData.company,
-          interest: topic ?? '',
-          message: formData.message
-        }
-      });
-      if (result === 'sent') {
-        toast({
-          title: 'Message Sent!',
-          description: 'Thank you for contacting us. We\'ll get back to you soon.',
-        });
-        setFormData(emptyForm);
-      } else {
-        toast({
-          title: 'Finish in your email app',
-          description: `We opened an email with your details. Press send there, or write to ${CONTACT_EMAIL}.`,
-        });
-      }
-    } catch {
-      toast({
-        title: 'Message Not Sent',
-        description: `Something went wrong. Please try again or write to ${CONTACT_EMAIL}.`,
-        variant: 'destructive'
-      });
-    } finally {
-      setIsSubmitting(false);
-    }
-  };
+  }, [search, setFormData]);
 
   return (
     <section className="section section-tint" id="contact">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="grid lg:grid-cols-2 gap-12 items-start">
-          <div>
+        <div className="grid lg:grid-cols-2 gap-8 lg:gap-12 items-start">
+          <div className="enter-stagger">
             <h1 className="text-gradient text-4xl md:text-5xl font-bold tracking-tight pb-1 mb-4" data-testid="text-contact-title">
               Get in Touch
             </h1>
-            <p className="text-lg text-muted-foreground mb-8 leading-relaxed">
+            <p className="text-lg text-muted-foreground mb-6 leading-relaxed">
               Ask for a product demo, discuss a software project, build your team, or get advice on your technology plans. Share a few details and our team will reply.
             </p>
             
-            <div className="space-y-6">
+            <div className="space-y-4">
               <div className="flex items-start gap-4">
                 <div className="w-12 h-12 rounded-lg bg-primary/10 flex items-center justify-center flex-shrink-0">
                   <Mail className="w-6 h-6 text-primary" />
@@ -128,8 +72,8 @@ export function ContactForm() {
             </div>
           </div>
 
-          <Card className="surface-static bg-background dark:bg-card p-6 sm:p-8 shadow-lg">
-            <form onSubmit={handleSubmit} className="space-y-6">
+          <Card className="surface-static bg-background dark:bg-card hero-rise p-5 sm:p-6 shadow-lg">
+            <form onSubmit={handleSubmit} className="space-y-4">
               <div className="space-y-2">
                 <label htmlFor="contact-name" className="text-sm font-medium flex items-center gap-2">
                   <User className="w-4 h-4" />
@@ -183,7 +127,7 @@ export function ContactForm() {
               <div className="space-y-2">
                 <label htmlFor="contact-interest" className="text-sm font-medium flex items-center gap-2">
                   <ListChecks className="w-4 h-4" />
-                  I'm interested in
+                  I'm Interested In
                 </label>
                 <select
                   id="contact-interest"
@@ -193,7 +137,7 @@ export function ContactForm() {
                   className="flex h-9 w-full rounded-md border border-input bg-background px-3 py-2 text-base md:text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
                   data-testid="select-interest"
                 >
-                  <option value="">Select a topic</option>
+                  <option value="">Select a Topic</option>
                   {interests.map(({ value, label }) => (
                     <option key={value} value={value}>{label}</option>
                   ))}

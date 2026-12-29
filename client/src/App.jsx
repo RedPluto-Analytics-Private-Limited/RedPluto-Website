@@ -15,6 +15,7 @@ import Different_Expertise from "./pages/Different_Expertise";
 import Career from "./pages/Career"
 import Contact_Us from "./pages/Contact_Us";
 import Products from "./pages/Products";
+import ProductDetail from "./pages/ProductDetail";
 import Staffing from "./pages/Staffing";
 import Industries from "./pages/Industries";
 import PrivacyPolicy from "./pages/PrivacyPolicy";
@@ -43,20 +44,24 @@ function Router() {
     return () => events.forEach((event) => window.removeEventListener(event, scrollToHash));
   }, []);
 
+  // The key restarts the entry animation on each page change.
   return (
-    <Switch>
-      <Route path="/" component={Home} />
-      <Route path="/about" component={About} />
-      <Route path="/advisory" component={Advisory_Consulting}/>
-      <Route path="/expertise" component={Different_Expertise}/>
-      <Route path="/staffing" component={Staffing}/>
-      <Route path="/products" component={Products}/>
-      <Route path="/industries" component={Industries}/>
-      <Route path="/career" component={Career}/>
-      <Route path="/contact" component={Contact_Us}/>
-      <Route path="/privacy-policy" component={PrivacyPolicy}/>
-      <Route component={NotFound} />
-    </Switch>
+    <div key={location} className="page-enter">
+      <Switch>
+        <Route path="/" component={Home} />
+        <Route path="/about" component={About} />
+        <Route path="/advisory" component={Advisory_Consulting}/>
+        <Route path="/expertise" component={Different_Expertise}/>
+        <Route path="/staffing" component={Staffing}/>
+        <Route path="/products" component={Products}/>
+        <Route path="/products/:id" component={ProductDetail}/>
+        <Route path="/industries" component={Industries}/>
+        <Route path="/career" component={Career}/>
+        <Route path="/contact" component={Contact_Us}/>
+        <Route path="/privacy-policy" component={PrivacyPolicy}/>
+        <Route component={NotFound} />
+      </Switch>
+    </div>
   );
 }
 

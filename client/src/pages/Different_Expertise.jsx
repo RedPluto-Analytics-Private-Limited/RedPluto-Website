@@ -3,6 +3,7 @@ import { Link } from "wouter";
 import Our_Expertise from "./Our_Expertise";
 import { Button } from "@/components/ui/button";
 import { PageHeader } from "@/components/PageHeader";
+import { ScrollReveal } from "@/components/ScrollReveal";
 import { SectionHeading } from "@/components/SectionHeading";
 import { CTASection } from "@/components/CTASection";
 import Data_report from "../assets/Data_report-amico.svg";
@@ -26,6 +27,18 @@ const services = [
     ],
     services: ["AI Agents & Assistants", "Generative AI Chatbots", "Natural Language Processing", "Computer Vision", "Custom ML Models"],
     image: GenAi,
+  },
+  {
+    id: "custom-software",
+    title: "Custom Software Development",
+    description: "For the parts of your business that no standard product handles well, we design, build, and scale software that fits. We also modernize systems that have become slow or risky to change.",
+    features: [
+      "Discovery that starts with the business problem",
+      "Working software shown early and often",
+      "Step-by-step modernization of existing applications",
+    ],
+    services: ["Enterprise Applications", "Legacy Modernization", "API Development", "System Integration"],
+    icon: Code2,
   },
   {
     id: "web-mobile-dev",
@@ -52,30 +65,6 @@ const services = [
     icon: Smartphone,
   },
   {
-    id: "erp",
-    title: "ERP Development",
-    description: "When packaged ERP does not match how you operate, we build one that does. Our own product, UdyamNX, is an ERP for commodity trading and processing.",
-    features: [
-      "Modules designed around your actual processes",
-      "Role-based access and approval workflows",
-      "Migration from spreadsheets and older systems",
-    ],
-    services: ["Custom ERP", "Finance & Inventory Modules", "Workflow & Approvals", "Reports & Dashboards"],
-    image: Business,
-  },
-  {
-    id: "custom-software",
-    title: "Custom Software Development",
-    description: "For the parts of your business that no standard product handles well, we design, build, and scale software that fits. We also modernize systems that have become slow or risky to change.",
-    features: [
-      "Discovery that starts with the business problem",
-      "Working software shown early and often",
-      "Step-by-step modernization of existing applications",
-    ],
-    services: ["Enterprise Applications", "Legacy Modernization", "API Development", "System Integration"],
-    icon: Code2,
-  },
-  {
     id: "automation",
     title: "Business Process Automation",
     description: "We find the repetitive work in your operations, automate the routine cases, and route the exceptions to the right person.",
@@ -98,6 +87,18 @@ const services = [
     ],
     services: ["Data Pipelines & ETL", "Data Lakes & Warehousing", "Real-Time Streaming", "Data Governance & Quality", "Analytics & Visualization"],
     image: Data_report,
+  },
+  {
+    id: "erp",
+    title: "ERP Development",
+    description: "When packaged ERP does not match how you operate, we build one that does. Our own product, UdyamNX, is an ERP for commodity trading and processing.",
+    features: [
+      "Modules designed around your actual processes",
+      "Role-based access and approval workflows",
+      "Migration from spreadsheets and older systems",
+    ],
+    services: ["Custom ERP", "Finance & Inventory Modules", "Workflow & Approvals", "Reports & Dashboards"],
+    image: Business,
   },
   {
     id: "cloud",
@@ -128,14 +129,14 @@ export default function Different_Expertise() {
       <section className="section section-tint">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <SectionHeading title="End-to-End Delivery" intro="One accountable team through every stage" />
-          <ol className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-7 gap-3">
+          <ScrollReveal as="ol" stagger className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-7 gap-3">
             {steps.map((step, i) => (
-              <li key={step} className="surface-static p-4 text-center">
+              <li key={step} className="surface-static p-3 text-center">
                 <span className="block text-sm font-semibold text-link" aria-hidden="true">{i + 1}</span>
                 <span className="text-sm font-medium">{step}</span>
               </li>
             ))}
-          </ol>
+          </ScrollReveal>
         </div>
       </section>
 

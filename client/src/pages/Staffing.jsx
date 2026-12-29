@@ -20,7 +20,8 @@ import { SectionHeading } from "@/components/SectionHeading";
 import { ExpertiseCard } from "@/components/ExpertiseCard";
 import { EngagementModels } from "@/components/EngagementModels";
 import { StaffingComparison } from "@/components/StaffingComparison";
-import { CTASection } from "@/components/CTASection";
+import { ScrollReveal } from "@/components/ScrollReveal";
+import { TeamRequestForm } from "@/components/TeamRequestForm";
 
 const fdePoints = [
   "Work directly with your business and technology teams",
@@ -54,11 +55,11 @@ function CardSection({ id, title, intro, items, tint }) {
     <section id={id} className={`section scroll-mt-16 ${tint ? "section-tint" : ""}`}>
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <SectionHeading title={title} intro={intro} />
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <ScrollReveal stagger className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
           {items.map((item) => (
             <ExpertiseCard key={item.title} {...item} />
           ))}
-        </div>
+        </ScrollReveal>
       </div>
     </section>
   );
@@ -73,17 +74,17 @@ export default function Staffing() {
         intro="Forward Deployed Engineers, dedicated teams, and specialists who extend your engineering capability without a long recruitment process."
       >
         <Button asChild size="lg">
-          <Link href="/contact?interest=embedded-engineering">Build Your Team</Link>
+          <Link href="/staffing#team-request">Build Your Team</Link>
         </Button>
         <Button asChild size="lg" variant="outline">
-          <Link href="/contact?interest=fde">Hire FDE Engineers</Link>
+          <Link href="/staffing?engagement=fde#team-request">Hire FDE Engineers</Link>
         </Button>
         <p className="w-full text-sm text-muted-foreground">Timelines depend on role, skills, and engagement scope.</p>
       </PageHeader>
 
       <section id="fde" className="section scroll-mt-16">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid lg:grid-cols-2 gap-12 lg:gap-16 items-center">
-          <div>
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid lg:grid-cols-2 gap-8 lg:gap-12 items-center">
+          <ScrollReveal>
             <h2 className="section-title">What Is Forward Deployed Engineering?</h2>
             <p className="mt-4 text-lg text-muted-foreground leading-relaxed">
               Forward Deployed Engineers sit where the problem is. Instead of waiting for a finished
@@ -97,7 +98,7 @@ export default function Staffing() {
                 </li>
               ))}
             </ul>
-          </div>
+          </ScrollReveal>
           <StaffingComparison />
         </div>
       </section>
@@ -106,12 +107,7 @@ export default function Staffing() {
       <EngagementModels />
       <CardSection id="skills" title="Skills We Cover" intro="The same disciplines we use to build our own products" items={skills} tint />
 
-      <CTASection
-        title="Scale Your Engineering Team"
-        text="Tell us the skills, the project, and the timeline. We will suggest the engagement model that fits."
-        interest="embedded-engineering"
-        cta="Build Your Team"
-      />
+      <TeamRequestForm />
     </div>
   );
 }

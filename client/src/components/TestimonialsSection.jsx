@@ -1,4 +1,5 @@
 import { SectionHeading } from "@/components/SectionHeading";
+import { ScrollReveal } from "@/components/ScrollReveal";
 import { useState } from "react";
 import { TestimonialCard } from "./TestimonialCard";
 import { Button } from "@/components/ui/button";
@@ -46,16 +47,18 @@ export function TestimonialsSection() {
         />
 
         <div className="relative">
-          <div className="hidden md:grid md:grid-cols-3 gap-6">
+          <ScrollReveal stagger className="hidden md:grid md:grid-cols-3 gap-6">
             {testimonials.map((testimonial, index) => (
               <TestimonialCard key={index} {...testimonial} />
             ))}
-          </div>
+          </ScrollReveal>
 
           <div className="md:hidden">
-            <TestimonialCard {...testimonials[currentIndex]} />
+            <div key={currentIndex} className="page-enter">
+              <TestimonialCard {...testimonials[currentIndex]} />
+            </div>
             
-            <div className="flex items-center justify-center gap-4 mt-8">
+            <div className="flex items-center justify-center gap-4 mt-6">
               <Button
                 variant="outline"
                 size="icon"

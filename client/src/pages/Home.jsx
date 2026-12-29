@@ -9,7 +9,6 @@ import { EngagementModels } from "@/components/EngagementModels";
 import { FDESpotlight } from "@/components/FDESpotlight";
 import { IndustriesSection } from "@/components/IndustriesSection";
 import { ProductsSection } from "@/components/ProductsSection";
-import { ScrollReveal } from "@/components/ScrollReveal";
 import { SmoothScroll } from "@/components/SmoothScroll";
 
 export default function Home() {
@@ -17,36 +16,16 @@ export default function Home() {
     <div>
       <SmoothScroll />
       <Hero />
-      <ScrollReveal>
-        <VerticalsSection />
-      </ScrollReveal>
-      <ScrollReveal>
-        <FDESpotlight />
-      </ScrollReveal>
-      <ScrollReveal>
-        <ExpertiseSection />
-      </ScrollReveal>
-      <ScrollReveal>
-        <ProductsSection />
-      </ScrollReveal>
-      <ScrollReveal>
-        <AdvisorySection />
-      </ScrollReveal>
-      <ScrollReveal>
-        <BenefitsSection />
-      </ScrollReveal>
-      <ScrollReveal>
-        <IndustriesSection tint={false} />
-      </ScrollReveal>
-      <ScrollReveal>
-        <EngagementModels tint />
-      </ScrollReveal>
-      <ScrollReveal>
-        <TestimonialsSection />
-      </ScrollReveal>
-      <ScrollReveal>
-        <CTASection flush />
-      </ScrollReveal>
+      <VerticalsSection />
+      <FDESpotlight />
+      <ExpertiseSection />
+      <ProductsSection />
+      <AdvisorySection />
+      <BenefitsSection />
+      <IndustriesSection tint={false} />
+      <EngagementModels tint />
+      <TestimonialsSection />
+      <CTASection flush />
     </div>
   );
 }

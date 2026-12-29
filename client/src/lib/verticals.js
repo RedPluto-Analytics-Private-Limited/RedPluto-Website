@@ -19,7 +19,15 @@ import {
 } from "lucide-react";
 import { products } from "./products";
 
-export const coreMessage = "We Build Products. We Engineer Solutions. We Embed Teams. We Deliver Outcomes.";
+// Each phrase pairs with the vertical in the same position below. `bar` is that vertical's accent.
+export const corePhrases = [
+  { lead: "We Build", word: "Products", bar: "bg-chart-3" },
+  { lead: "We Engineer", word: "Solutions", bar: "bg-primary" },
+  { lead: "We Embed", word: "Teams", bar: "bg-chart-2" },
+  { lead: "We Deliver", word: "Outcomes", bar: "bg-chart-4" },
+];
+
+export const coreMessage = corePhrases.map(({ lead, word }) => `${lead} ${word}.`).join(" ");
 
 export const engineeringServices = [
   {
@@ -29,40 +37,46 @@ export const engineeringServices = [
     description: "AI agents that read, reason, and act inside your business processes, connected to your systems and kept under human control.",
   },
   {
+    icon: Code2,
+    title: "Custom Software Development",
+    href: "/expertise#custom-software",
+    description: "Software for the workflows packaged products miss, and a way out of systems you have outgrown.",
+    tags: ["Enterprise Applications", "Legacy Modernization"],
+  },
+  {
     icon: AppWindow,
     title: "Web Application Development",
     href: "/expertise#web-mobile-dev",
-    description: "Customer portals, internal platforms, and business applications that work well on every screen.",
+    description: "Portals and platforms that are fast, clear, and work well on every screen.",
+    tags: ["Business Platforms", "Customer Portals"],
   },
   {
     icon: Smartphone,
     title: "Mobile Application Development",
     href: "/expertise#mobile",
-    description: "iOS and Android apps for your customers, field teams, and employees, linked to the systems behind them.",
-  },
-  {
-    icon: Building2,
-    title: "ERP Development",
-    href: "/expertise#erp",
-    description: "ERP systems shaped around how you buy, make, sell, and report, instead of forcing you into a template.",
-  },
-  {
-    icon: Code2,
-    title: "Custom Software Development",
-    href: "/expertise#custom-software",
-    description: "Software for the workflows that packaged products do not cover, and modernization of the systems you have outgrown.",
+    description: "Apps for your customers and field teams, linked to the systems behind them.",
+    tags: ["iOS Apps", "Android Apps", "Cross-Platform Apps"],
   },
   {
     icon: Workflow,
     title: "Business Process Automation",
     href: "/expertise#automation",
-    description: "Replace manual entry, chasing, and approvals with workflows that run on their own and flag exceptions.",
+    description: "Replace manual entry and chasing with workflows that run on their own and flag exceptions.",
+    tags: ["Workflow Automation", "Document Processing"],
   },
   {
     icon: Database,
     title: "Data Engineering, ETL & Data Governance",
     href: "/expertise#data-engineering",
-    description: "Pipelines, warehouses, quality checks, and access controls delivered together, so teams can trust the numbers.",
+    description: "Pipelines, warehouses, and quality checks delivered together, so teams trust the numbers.",
+    tags: ["Data Pipelines & ETL", "Data Lakes & Warehousing"],
+  },
+  {
+    icon: Building2,
+    title: "ERP Development",
+    href: "/expertise#erp",
+    description: "ERP shaped around how you buy, make, sell, and report, not around a template.",
+    tags: ["Custom ERP", "Finance & Inventory Modules"],
   },
 ];
 
@@ -134,9 +148,9 @@ export const verticals = [
     category: "Custom Software Development",
     description: "Business software designed, built, modernized, and maintained around the way you work.",
     points: [
-      "Agentic AI and process automation",
-      "Web, mobile, and ERP applications",
-      "Data engineering, ETL, and governance",
+      "Agentic AI and Process Automation",
+      "Web, Mobile, and ERP Applications",
+      "Data Engineering, ETL, and Governance",
     ],
     href: "/expertise",
     cta: "Explore Engineering",
@@ -153,8 +167,8 @@ export const verticals = [
     description: "Engineers who join your team, learn your business, and take ownership of delivery.",
     points: [
       "Forward Deployed Engineers (FDE)",
-      "Dedicated engineering teams",
-      "IT staff and resource augmentation",
+      "Dedicated Engineering Teams",
+      "IT Staff and Resource Augmentation",
     ],
     href: "/staffing",
     cta: "Build Your Team",
@@ -169,9 +183,9 @@ export const verticals = [
     category: "Technology Consulting",
     description: "Clear direction on what to build, buy, modernize, or retire, and in what order.",
     points: [
-      "AI, Agentic AI, and ERP consulting",
-      "Cloud and data strategy",
-      "Architecture and modernization roadmaps",
+      "AI, Agentic AI, and ERP Consulting",
+      "Cloud and Data Strategy",
+      "Architecture and Modernization Roadmaps",
     ],
     href: "/advisory",
     cta: "Explore Advisory",
@@ -180,10 +194,10 @@ export const verticals = [
 
 // Values for the contact form's "I'm interested in" field. Link with /contact?interest=<value>.
 export const interests = [
-  ...products.map(({ id, name }) => ({ value: id, label: `${name} demo` })),
+  ...products.map(({ id, name }) => ({ value: id, label: `${name} Demo` })),
   { value: "digital-engineering", label: "Digital Engineering" },
   { value: "fde", label: "Forward Deployed Engineers (FDE)" },
   { value: "embedded-engineering", label: "Staff Augmentation / Dedicated Team" },
   { value: "technology-advisory", label: "Technology Advisory" },
-  { value: "other", label: "Something else" },
+  { value: "other", label: "Something Else" },
 ];

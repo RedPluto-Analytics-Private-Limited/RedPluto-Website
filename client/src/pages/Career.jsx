@@ -29,6 +29,7 @@ import { Textarea } from "@/components/ui/textarea";
 import { useToast } from "@/hooks/use-toast";
 import { Link } from "wouter";
 import { PrivacyNotice } from "@/components/PrivacyNotice";
+import { ScrollReveal } from "@/components/ScrollReveal";
 import { PageHeader } from "@/components/PageHeader";
 import { CONTACT_EMAIL, openEmail } from "@/lib/submitEnquiry";
 
@@ -53,8 +54,8 @@ export default function Career() {
       title: "Data Engineer",
       department: "Engineering",
       location: "Remote / Hybrid",
-      type: "Full-time",
-      experience: "3-5 years",
+      type: "Full-Time",
+      experience: "3-5 Years",
       description:
         "We are seeking a talented Data Engineer to design, build, and maintain scalable data pipelines and infrastructure. You'll work with cutting-edge technologies to enable data-driven decision making across the organization.",
       responsibilities: [
@@ -79,8 +80,8 @@ export default function Career() {
       title: "Power BI Developer",
       department: "Business Intelligence",
       location: "Remote / On-site",
-      type: "Full-time",
-      experience: "2-4 years",
+      type: "Full-Time",
+      experience: "2-4 Years",
       description:
         "Join our BI team as a Power BI Developer to create impactful data visualizations and interactive dashboards that drive business insights and strategic decisions.",
       responsibilities: [
@@ -105,8 +106,8 @@ export default function Career() {
       title: "Business Development Specialist",
       department: "Sales & Marketing",
       location: "Hybrid",
-      type: "Full-time",
-      experience: "3-6 years",
+      type: "Full-Time",
+      experience: "3-6 Years",
       description:
         "We're looking for a dynamic Business Development Specialist to identify new business opportunities, build client relationships, and drive revenue growth in the data analytics and consulting space.",
       responsibilities: [
@@ -131,8 +132,8 @@ export default function Career() {
       title: "Python Developer",
       department: "Engineering",
       location: "Remote",
-      type: "Full-time",
-      experience: "2-5 years",
+      type: "Full-Time",
+      experience: "2-5 Years",
       description:
         "We're seeking a skilled Python Developer to build scalable applications, automate processes, and develop machine learning solutions that power our data analytics platform.",
       responsibilities: [
@@ -207,11 +208,11 @@ export default function Career() {
         Email: formData.email,
         Phone: formData.phone,
         LinkedIn: formData.linkedIn,
-        "Cover letter": formData.coverLetter,
+        "Cover Letter": formData.coverLetter,
       },
     });
     toast({
-      title: "Finish in your email app",
+      title: "Finish in Your Email App",
       description: `We opened an email with your details. Attach your resume and press send, or write to ${CONTACT_EMAIL}.`,
     });
 
@@ -228,11 +229,11 @@ export default function Career() {
 
       {/* Open Positions Section */}
       <section className="section max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <h2 className="section-title mb-10 text-center">
+        <h2 className="section-title mb-8 text-center">
           Open Positions
         </h2>
 
-        <div className="max-w-5xl mx-auto space-y-6">
+        <ScrollReveal stagger className="max-w-5xl mx-auto space-y-4">
           {jobs.map((job) => (
             <Card
               key={job.id}
@@ -312,7 +313,7 @@ export default function Career() {
 
                 {expandedJob === job.id && (
                   <div
-                    className="mt-6 space-y-6 animate-in slide-in-from-top-2"
+                    className="mt-4 space-y-4 animate-in fade-in slide-in-from-top-2 duration-300"
                     data-testid={`section-details-${job.id}`}
                   >
                     <div>
@@ -361,7 +362,7 @@ export default function Career() {
                         className="w-full sm:w-auto"
                         data-testid={`button-apply-expanded-${job.id}`}
                       >
-                        Apply for this Position
+                        Apply for This Position
                       </Button>
                     </div>
                   </div>
@@ -369,7 +370,7 @@ export default function Career() {
               </CardContent>
             </Card>
           ))}
-        </div>
+        </ScrollReveal>
       </section>
 
       {/* Application Dialog */}
@@ -479,11 +480,11 @@ export default function Career() {
 
       {/* Why Join Us Section */}
       <section className="section !pt-0 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-        <h2 className="section-title mb-10">
+        <h2 className="section-title mb-8">
           Why Join RedPluto Analytics?
         </h2>
 
-        <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+        <ScrollReveal stagger className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
           {[
             {
               title: "Innovation First",
@@ -512,10 +513,10 @@ export default function Career() {
           ].map((item, i) => (
             <div
               key={i}
-              className="surface-card p-6 text-left"
+              className="surface-card p-5 text-left"
               data-testid={`card-benefit-${i}`}
             >
-              <h3 className="font-semibold text-lg text-[hsl(var(--foreground))] mb-3">
+              <h3 className="font-semibold text-lg text-[hsl(var(--foreground))] mb-2">
                 {item.title}
               </h3>
               <p className="text-muted-foreground leading-relaxed">
@@ -523,16 +524,16 @@ export default function Career() {
               </p>
             </div>
           ))}
-        </div>
+        </ScrollReveal>
       </section>
 
       {/* CTA Section */}
       <section className="section !pt-0 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-        <div className="brand-panel rounded-2xl shadow-lg px-6 py-14 md:px-16">
+        <ScrollReveal className="brand-panel rounded-2xl shadow-lg px-6 py-10 md:px-16">
           <h3 className="text-3xl font-bold mb-4">
             Don't See the Right Position?
           </h3>
-          <p className="text-lg mb-8 max-w-2xl mx-auto">
+          <p className="text-lg mb-6 max-w-2xl mx-auto">
             We're always looking for talented individuals. Send us your resume
             and we'll keep you in mind for future opportunities.
           </p>
@@ -544,7 +545,7 @@ export default function Career() {
             Send General Inquiry
           </Button>
           </Link>
-        </div>
+        </ScrollReveal>
       </section>
     </div>
   );

@@ -1,44 +1,15 @@
-import { useEffect, useRef, useState } from 'react';
+import { useInView } from "@/hooks/useInView";
 
-export function ScrollReveal({ children, className = '' }) {
-  const [isVisible, setIsVisible] = useState(false);
-  const elementRef = useRef(null);
-
-  useEffect(() => {
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting) {
-          setIsVisible(true);
-          observer.unobserve(entry.target);
-        }
-      },
-      {
-        threshold: 0.1,
-        rootMargin: '50px'
-      }
-    );
-
-    if (elementRef.current) {
-      observer.observe(elementRef.current);
-    }
-
-    return () => {
-      if (elementRef.current) {
-        observer.unobserve(elementRef.current);
-      }
-    };
-  }, []);
+/**
+ * Fades content in when it scrolls into view. With `stagger`, the direct children
+ * enter one after another. Styles and the reduced-motion fallback are in index.css.
+ */
+export function ScrollReveal({ as: Tag = "div", stagger = false, className = "", children, ...props }) {
+  const [ref, inView] = useInView();
 
   return (
-    <div
-      ref={elementRef}
-      className={`transition-all duration-500 ease-out motion-reduce:opacity-100 motion-reduce:translate-y-0 ${
-        isVisible 
-          ? 'opacity-100 translate-y-0' 
-          : 'opacity-0 translate-y-3'
-      } ${className}`}
-    >
+    <Tag ref={ref} className={`${stagger ? "reveal-stagger" : "reveal"} ${inView ? "is-visible" : ""} ${className}`} {...props}>
       {children}
-    </div>
+    </Tag>
   );
 }

@@ -1,4 +1,5 @@
 import { SectionHeading } from "@/components/SectionHeading";
+import { ScrollReveal } from "@/components/ScrollReveal";
 import { ExpertiseCard } from "./ExpertiseCard";
 import { Button } from "@/components/ui/button";
 import { ArrowRight, Bot } from "lucide-react";
@@ -17,7 +18,7 @@ export function ExpertiseSection() {
           testId="text-expertise-title"
         />
         
-        <div className="surface-static border-primary/40 p-6 md:p-8 mb-6 flex flex-col md:flex-row md:items-center gap-6">
+        <ScrollReveal className="surface-static border-primary/40 p-5 md:p-6 mb-6 flex flex-col md:flex-row md:items-center gap-6">
           <div className="w-16 h-16 shrink-0 rounded-2xl brand-panel flex items-center justify-center">
             <Bot className="w-8 h-8" />
           </div>
@@ -31,13 +32,13 @@ export function ExpertiseSection() {
               <ArrowRight />
             </Link>
           </Button>
-        </div>
+        </ScrollReveal>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <ScrollReveal stagger className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
           {services.map((item, index) => (
             <ExpertiseCard key={index} {...item} />
           ))}
-        </div>
+        </ScrollReveal>
       </div>
     </section>
   );

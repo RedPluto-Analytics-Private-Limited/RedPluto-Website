@@ -1,5 +1,6 @@
 import { Button } from "@/components/ui/button";
 import { ArrowRight } from "lucide-react";
+import { ScrollReveal } from "@/components/ScrollReveal";
 import { Link } from "wouter";
 
 export function CTASection({
@@ -12,11 +13,11 @@ export function CTASection({
   return (
     <section className={`section ${flush ? "!pt-0" : ""}`}>
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="brand-panel rounded-2xl px-6 py-14 md:px-16 text-center shadow-lg">
+        <ScrollReveal className="brand-panel rounded-2xl px-6 py-10 md:px-16 text-center shadow-lg">
           <h2 className="max-w-3xl mx-auto text-3xl md:text-4xl font-bold tracking-tight text-balance mb-4" data-testid="text-cta-title">
             {title}
           </h2>
-          <p className="text-lg max-w-2xl mx-auto mb-8 text-pretty">
+          <p className="text-lg max-w-2xl mx-auto mb-6 text-pretty">
             {text}
           </p>
           <Button asChild size="lg" className="min-w-[200px]" data-testid="button-cta-contact">
@@ -25,7 +26,7 @@ export function CTASection({
               <ArrowRight />
             </Link>
           </Button>
-        </div>
+        </ScrollReveal>
       </div>
     </section>
   );

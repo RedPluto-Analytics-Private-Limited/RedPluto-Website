@@ -1,4 +1,14 @@
+import { productPath, products } from "./products";
+
+const productMeta = Object.fromEntries(
+  products.map(({ id, name, summary, description }) => [
+    productPath(id),
+    { title: `${name}: ${summary} | RedPluto Analytics`, description },
+  ]),
+);
+
 export const pageMeta = {
+  ...productMeta,
   "/": {
     title: "RedPluto Analytics | Software, AI & Engineering Teams",
     description: "RedPluto Analytics takes technology from strategy to outcome: business products, custom software, Agentic AI, ERP, forward deployed engineers, and consulting.",
@@ -20,8 +30,8 @@ export const pageMeta = {
     description: "Build your team in 72 hours with forward deployed engineers, dedicated engineering teams, and IT staff augmentation on flexible terms.",
   },
   "/products": {
-    title: "Products: DocsNX, ExpoNX, UdyamNX, CallPluto AI | RedPluto Analytics",
-    description: "Business products from RedPluto Analytics: DocsNX for records, ExpoNX for event leads, UdyamNX for commodity ERP, and CallPluto AI for call analysis.",
+    title: "Products: CPluto AI, UdyamNX, DocsNX, ExpoNX | RedPluto Analytics",
+    description: "Business products from RedPluto Analytics: CPluto AI for call analysis, UdyamNX for commodity ERP, DocsNX for records, and ExpoNX for event leads.",
   },
   "/industries": {
     title: "Industries & Use Cases | RedPluto Analytics",

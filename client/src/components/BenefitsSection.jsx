@@ -1,3 +1,5 @@
+import { IconHeading } from "@/components/IconHeading";
+import { ScrollReveal } from "@/components/ScrollReveal";
 import { SectionHeading } from "@/components/SectionHeading";
 import { Code2, Handshake, Layers, Target } from "lucide-react";
 
@@ -34,21 +36,14 @@ export function BenefitsSection() {
           testId="text-benefits-title"
         />
         
-        <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-6">
-          {benefits.map((benefit, index) => (
-            <div key={index} className="surface-card p-6">
-              <div className="icon-tile mb-5">
-                <benefit.icon className="w-6 h-6" />
-              </div>
-              <h3 className="text-xl font-semibold mb-2" data-testid={`text-benefit-${index}`}>
-                {benefit.title}
-              </h3>
-              <p className="text-muted-foreground leading-relaxed">
-                {benefit.description}
-              </p>
+        <ScrollReveal stagger className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-6">
+          {benefits.map(({ icon, title, description }, index) => (
+            <div key={title} className="surface-card p-5">
+              <IconHeading icon={icon} title={title} testId={`text-benefit-${index}`} />
+              <p className="text-muted-foreground leading-relaxed">{description}</p>
             </div>
           ))}
-        </div>
+        </ScrollReveal>
       </div>
     </section>
   );

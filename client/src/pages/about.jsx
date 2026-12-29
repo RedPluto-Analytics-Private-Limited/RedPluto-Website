@@ -1,33 +1,16 @@
-import { useState, useEffect } from "react";
 import { Link } from "wouter";
 import { Award, ShieldCheck, Target, Users } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { PageHeader } from "@/components/PageHeader";
 import { VerticalsSection } from "@/components/VerticalsSection";
+import { ScrollReveal } from "@/components/ScrollReveal";
+import { StatsList } from "@/components/StatsList";
 import { CTASection } from "@/components/CTASection";
 import Harshit from "../assets/Harshit_Kothari_reduce.png";
 import Kishan from "../assets/Kishan_Sanghani_removebg.png";
 import Integrated from "../assets/Integrated-Solution.png";
 import Leading from "../assets/Leading-Innovaton.png";
 import Client from "../assets/Client-Centric-Approach.png";
-
-function Counter({ target, suffix = "" }) {
-  const [count, setCount] = useState(0);
-
-  useEffect(() => {
-    const end = parseInt(target);
-    let current = 0;
-    const timer = setInterval(() => {
-      current += 1;
-      setCount(current);
-      if (current >= end) clearInterval(timer);
-    }, Math.floor(2000 / end));
-
-    return () => clearInterval(timer);
-  }, [target]);
-
-  return <p className="text-3xl font-bold text-primary">{count}{suffix}</p>;
-}
 
 export default function About() {
   return (
@@ -46,31 +29,16 @@ export default function About() {
       </PageHeader>
 
       {/* Stats Section */}
-      <section className="text-center py-10 border-b border-border">
-        <div className="max-w-4xl mx-auto grid grid-cols-2 md:grid-cols-4 gap-8">
-          {[
-            { stat: "50+", suffix:"+", label: "Projects Delivered" },
-            { stat: "30+", suffix:"+", label: "Expert Team" },
-            { stat: "15+", suffix:"+", label: "Industries Served" },
-            { stat: "98%", suffix:"%", label: "Client Satisfaction" },
-          ].map((item, index) => (
-            <div key={index}>
-              {/* <h3 className="text-3xl font-bold text-blue-600 dark:text-blue-400">{item.stat}</h3> */}
-              <Counter target={item.stat} suffix={item.suffix} />
-              <p className="text-sm text-[hsl(var(--muted-foreground))] mt-2">
-                {item.label}
-              </p>
-            </div>
-          ))}
-        </div>
+      <section className="border-b border-border">
+        <StatsList className="max-w-5xl mx-auto" />
       </section>
 
       <VerticalsSection />
 
       {/* Our Story & Mission */}
       <section className="section section-tint">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid md:grid-cols-2 gap-12">
-        <div>
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid md:grid-cols-2 gap-8 lg:gap-12">
+        <ScrollReveal>
           <h2 className="section-title">Our Story</h2>
           <p className="mt-4 text-[hsl(var(--muted-foreground))] leading-relaxed">
             RedPluto Analytics has deep roots in data: engineering, warehousing, visualization,
@@ -83,11 +51,11 @@ export default function About() {
             remain at the core, alongside our own products, custom software, Forward Deployed
             Engineers, and technology consulting.
           </p>
-        </div>
+        </ScrollReveal>
 
-        <div>
+        <ScrollReveal>
           <h2 className="section-title">Why Choose Us</h2>
-          <ul className="mt-6 space-y-5">
+          <ul className="mt-4 space-y-4">
             {[
               {
                 icon: Award,
@@ -114,17 +82,17 @@ export default function About() {
               </li>
             ))}
           </ul>
-        </div>
+        </ScrollReveal>
         </div>
       </section>
 
       {/* Core Values Section */}
       <section className="section max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-        <h2 className="section-title mb-10">
+        <h2 className="section-title mb-8">
           Our Core Values
         </h2>
 
-        <div className="grid sm:grid-cols-2 md:grid-cols-3 gap-8">
+        <ScrollReveal stagger className="grid sm:grid-cols-2 md:grid-cols-3 gap-6">
           {[
             {
               img: Integrated,
@@ -138,13 +106,13 @@ export default function About() {
             },
             {
               img: Client,
-              title: "Client Centric Approach",
+              title: "Client-Centric Approach",
               text: "We build lasting partnerships on trust, transparency, and work that holds up in daily use.",
             },
           ].map((item, i) => (
             <div
               key={i}
-              className="surface-card p-6"
+              className="surface-card p-5"
             >
               <div className="flex justify-center mb-4">
                 <img src={item.img} alt={item.title} />
@@ -157,16 +125,16 @@ export default function About() {
               </p>
             </div>
           ))}
-        </div>
+        </ScrollReveal>
       </section>
 
       {/* Core Members */}
-      <section className="section max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-        <h2 className="section-title mb-10">
+      <section className="section !pt-0 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+        <h2 className="section-title mb-8">
           The Dynamic Minds Leading RedPluto Analytics
         </h2>
 
-        <div className="flex flex-wrap justify-center gap-8">
+        <ScrollReveal stagger className="flex flex-wrap justify-center gap-6">
           {[
             {
               img: Kishan,
@@ -194,7 +162,7 @@ export default function About() {
               </div>
             </div>
           ))}
-        </div>
+        </ScrollReveal>
       </section>
 
       <CTASection flush />

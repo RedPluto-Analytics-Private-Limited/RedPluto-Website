@@ -212,13 +212,24 @@
 
 }
 
+@keyframes hero-rise { from { opacity: 0; transform: translateY(16px); } }
+@keyframes hero-pop { from { opacity: 0; transform: scale(0.85); } }
+@keyframes hero-slide { from { opacity: 0; transform: translateX(-12px); } }
+@keyframes hero-wipe { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0); } }
+@keyframes hero-draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+@keyframes hero-glow { 0%, 25%, 100% { opacity: 0; } 12% { opacity: 1; } }
+@keyframes hero-ring { 0% { opacity: 0.5; transform: scale(1); } 50%, 100% { opacity: 0; transform: scale(1.8); } }
+@keyframes drift { from { transform: translate(-35%, -5%); } to { transform: translate(35%, 8%); } }
+@keyframes grow-x { from { transform: scaleX(0); } }
+@keyframes hero-cursor { 0%, 100% { opacity: 0; } 50% { opacity: 1; } }
+
 @layer components {
   .text-gradient {
     @apply bg-gradient-to-r from-[hsl(var(--brand-navy))] to-primary bg-clip-text text-transparent;
   }
 
   .section {
-    @apply py-16 lg:py-20;
+    @apply py-10 lg:py-14;
   }
 
   /* Tinted band, so white cards stand out from the page background */
@@ -231,7 +242,7 @@
   }
 
   .section-intro {
-    @apply mt-4 max-w-2xl text-lg text-muted-foreground;
+    @apply mt-3 max-w-2xl text-lg text-muted-foreground;
     text-wrap: pretty;
   }
 
@@ -249,7 +260,40 @@
   }
 
   .icon-tile {
-    @apply w-12 h-12 shrink-0 rounded-lg bg-primary/10 text-primary flex items-center justify-center;
+    @apply w-12 h-12 shrink-0 rounded-lg bg-primary/10 text-primary flex items-center justify-center transition duration-200;
+  }
+
+  .surface-card:hover .icon-tile {
+    @apply bg-primary text-primary-foreground scale-105;
+  }
+
+  /* Makes a whole card follow one link. Put on the link; the card must be `relative`.
+     Other controls in the card need `relative z-10`. */
+  .card-link::after {
+    content: "";
+    @apply absolute inset-0 rounded-2xl;
+  }
+
+  .card-link:focus-visible {
+    @apply outline-none;
+  }
+
+  .card-link:focus-visible::after {
+    @apply ring-2 ring-ring ring-offset-2 ring-offset-background;
+  }
+
+  .card-link svg {
+    @apply transition-transform duration-200;
+  }
+
+  .surface-card:hover .card-link svg {
+    @apply translate-x-1;
+  }
+
+  /* Soft light that moves slowly behind page headers */
+  .drift-glow {
+    @apply pointer-events-none absolute -top-1/2 left-0 h-[200%] w-full;
+    background-image: radial-gradient(closest-side, hsl(var(--chart-2) / 0.22), hsl(var(--primary) / 0.08) 55%, transparent);
   }
 
   /* Small uppercase label above a heading, led by a short logo-red bar */
@@ -270,6 +314,54 @@
 
   .dark .brand-panel {
     background-image: linear-gradient(120deg, hsl(218 50% 19%), hsl(200 50% 19%));
+  }
+
+  /* Hero cards: a one-time intro, then slow ambient motion. Unanimated styles are
+     the finished state, so reduced-motion users see complete cards at once.
+     Each element sets its own delay through --d. */
+  @media (prefers-reduced-motion: no-preference) {
+    .hero-rise { animation: hero-rise 0.6s ease-out var(--d, 0s) backwards; }
+    .hero-pop { animation: hero-pop 0.4s ease-out var(--d, 0s) backwards; }
+    .hero-slide { animation: hero-slide 0.45s ease-out var(--d, 0s) backwards; }
+    .hero-wipe { animation: hero-wipe 0.45s ease-out var(--d, 0s) backwards; }
+    .hero-draw {
+      stroke-dasharray: 1;
+      animation: hero-draw 1.2s ease-in-out var(--d, 0s) backwards;
+    }
+
+    .hero-glow { animation: hero-glow 8s ease-in-out var(--d, 0s) infinite; }
+    .hero-ring { animation: hero-ring 4s ease-out var(--d, 0s) infinite; }
+    .hero-cursor { animation: hero-cursor 1.6s ease-in-out var(--d, 0s) infinite backwards; }
+
+    /* Page change, page headers, and scroll reveals */
+    .page-enter { animation: hero-rise 0.4s ease-out backwards; }
+    .drift-glow { animation: drift 18s ease-in-out infinite alternate; }
+
+    .reveal:not(.is-visible),
+    .reveal-stagger:not(.is-visible) > * { opacity: 0; }
+
+    .reveal.is-visible,
+    .reveal-stagger.is-visible > *,
+    .enter-stagger > * { animation: hero-rise 0.55s ease-out var(--d, 0s) backwards; }
+
+    :is(.reveal-stagger, .enter-stagger) > :nth-child(2) { --d: 0.08s; }
+    :is(.reveal-stagger, .enter-stagger) > :nth-child(3) { --d: 0.16s; }
+    :is(.reveal-stagger, .enter-stagger) > :nth-child(4) { --d: 0.24s; }
+    :is(.reveal-stagger, .enter-stagger) > :nth-child(5) { --d: 0.32s; }
+    :is(.reveal-stagger, .enter-stagger) > :nth-child(n + 6) { --d: 0.4s; }
+
+    /* Lines that draw from left to right once their reveal parent is visible */
+    .reveal.is-visible .draw-line { animation: grow-x 0.7s ease-out var(--line-d, 0.3s) backwards; }
+
+    .hero-pop,
+    .hero-ring {
+      transform-box: fill-box;
+      transform-origin: center;
+    }
+
+    .hero-visual:hover :is(.hero-glow, .hero-ring, .hero-cursor) {
+      animation-play-state: paused;
+    }
   }
 }
 

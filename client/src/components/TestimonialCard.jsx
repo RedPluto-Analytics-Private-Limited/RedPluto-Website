@@ -6,11 +6,11 @@ export function TestimonialCard({ quote, name, role, company, avatar }) {
   
   return (
     <figure className="surface-card p-6 h-full flex flex-col">
-      <Quote className="w-10 h-10 text-primary/40 mb-4" />
-      <blockquote className="text-muted-foreground leading-relaxed mb-6 flex-grow" data-testid={`text-testimonial-${name.toLowerCase().replace(/\s+/g, '-')}`}>
+      <Quote className="w-8 h-8 text-primary/40 mb-3" />
+      <blockquote className="text-muted-foreground leading-relaxed mb-5 flex-grow" data-testid={`text-testimonial-${name.toLowerCase().replace(/\s+/g, '-')}`}>
         {quote}
       </blockquote>
-      <figcaption className="flex items-center gap-4 pt-5 border-t border-border">
+      <figcaption className="flex items-center gap-4 pt-4 border-t border-border">
         <Avatar className="w-12 h-12 shrink-0">
           <AvatarImage src={avatar} alt={name} />
           <AvatarFallback className="bg-primary/10 text-link font-semibold">

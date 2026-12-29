@@ -4,7 +4,7 @@ import { Link ,useLocation } from "wouter";
 import { Menu, X, Moon, Sun, ChevronDown } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { useTheme } from "./ThemeProvider";
-import { products } from "@/lib/products";
+import { productPath, products } from "@/lib/products";
 import { verticals } from "@/lib/verticals";
 import { LogoMark } from "@/components/LogoMark";
 
@@ -12,7 +12,10 @@ const navItems = [
   { title: "Home", href: "/" },
   {
     title: "Products",
-    submenu: products.map(({ id, name, tagline }) => ({ title: name, subtitle: tagline, href: `/products#${id}` })),
+    submenu: [
+      ...products.map(({ id, name, summary }) => ({ title: name, subtitle: summary, href: productPath(id) })),
+      { title: "All Products", subtitle: "See All Four Together", href: "/products" },
+    ],
   },
   {
     title: "Services",
@@ -27,10 +30,14 @@ const navItems = [
 
 const isActive = (item, location) =>
   item.submenu
-    ? item.submenu.some((sub) => sub.href.split("#")[0] === location)
+    ? item.submenu.some((sub) => sub.href === location)
     : item.href === location;
 
 const activeClass = "bg-primary/10 text-link font-semibold";
+
+// Underline that grows on hover and keyboard focus.
+const underlineClass =
+  "before:absolute before:inset-x-3 before:bottom-1 before:h-0.5 before:origin-left before:scale-x-0 before:rounded-full before:bg-primary before:transition-transform before:duration-200 hover:before:scale-x-100 focus-visible:before:scale-x-100";
 
 export function Navbar() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
@@ -63,7 +70,7 @@ export function Navbar() {
                   <Button
                     variant="ghost"
                     aria-current={isActive(item, location) ? "page" : undefined}
-                    className={`gap-1 px-3 xl:px-4 ${isActive(item, location) ? activeClass : ""}`}
+                    className={`gap-1 px-3 xl:px-4 ${underlineClass} ${isActive(item, location) ? activeClass : ""}`}
                     data-testid={`button-${item.title.toLowerCase().replace(/\s+/g, '-')}`}
                     aria-expanded={openMenu === item.title}
                     onClick={() => setOpenMenu(item.title)}
@@ -88,7 +95,7 @@ export function Navbar() {
                   asChild
                   variant="ghost"
                     aria-current={isActive(item, location) ? "page" : undefined}
-                  className={`px-3 xl:px-4 ${isActive(item, location) ? activeClass : ""}`}
+                  className={`px-3 xl:px-4 ${underlineClass} ${isActive(item, location) ? activeClass : ""}`}
                   data-testid={`button-${item.title.toLowerCase().replace(/\s+/g, '-')}`}
                 >
                   <Link to={item.href}>
@@ -129,7 +136,7 @@ export function Navbar() {
       </div>
 
       {mobileMenuOpen && (
-        <div className="lg:hidden border-t border-border bg-background max-h-[calc(100vh-4.5rem)] overflow-y-auto">
+        <div className="lg:hidden animate-in fade-in slide-in-from-top-2 duration-200 border-t border-border bg-background max-h-[calc(100vh-4.5rem)] overflow-y-auto">
           <div className="px-4 py-4 space-y-2">
             {navItems.map((item) => (
               item.submenu ? (
@@ -145,7 +152,7 @@ export function Navbar() {
                     <ChevronDown className={`w-4 h-4 transition-transform ${openMenu === item.title ? 'rotate-180' : ''}`} />
                   </Button>
                   {openMenu === item.title && (
-                    <div className="pl-4 mt-2 space-y-1">
+                    <div className="pl-4 mt-2 space-y-1 animate-in fade-in slide-in-from-top-1 duration-200">
                       {item.submenu.map((subitem) => (
                         <Link key={subitem.href} to={subitem.href} onClick={() => setMobileMenuOpen(false)}>
                           <div className="w-full text-left px-4 py-3 text-sm rounded-md hover-elevate active-elevate-2" data-testid={`button-mobile-${subitem.title.toLowerCase().replace(/\s+/g, '-')}`}>
